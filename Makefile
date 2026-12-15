@@ -175,9 +175,11 @@ DEPS		:= $(OBJS:.o=.d)
 
 all: $(ROM)
 
+# Additional arguments for ndstool (DSi-enhanced hybrid: -uc 2 = DS or DSi)
+NDSTOOL_ARGS	:= -uc 2 -u 00030004 -g UTND HB "UNDERTALE"
+
 ifneq ($(strip $(NITROFSDIR)),)
-# Additional arguments for ndstool
-NDSTOOL_ARGS	:= -d $(NITROFSDIR)
+NDSTOOL_ARGS	+= -d $(NITROFSDIR)
 
 ifneq ($(SOURCES_AUDIO),)
     NDSTOOL_ARGS	+= -d $(SOUNDBANKDIR)
