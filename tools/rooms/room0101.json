@@ -1,99 +1,132 @@
 {
-  "parts": [
+  "bg": "rooms/room0101",
+  "music": "mus_quietwater.wav",
+  "spawn": [
+    20,
+    140
+  ],
+  "exits": [
     {
-      "conditions": [],
-      "room_bg": "rooms/room101",
-      "music_path": "mus_tone2.wav",
-      "spawn_x": 0, "spawn_y": 0,
-      "music_volume": 64,
-      "exits": [],
-      "sprites": [
-        {
-          "texture": "room_sprites/spr_stick",
-          "x": 590, "y": 172,
-          "animation": "not_broken"
-        },
-        {
-          "texture": "room_sprites/spr_tundragate",
-          "x": 2223, "y": 146
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 300, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 610, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 720, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 920, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 1304, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 1334, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 1500, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 1749, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        },
-        {
-          "texture": "room_sprites/spr_treeshadow",
-          "x": 1769, "y": 0,
-          "action": "parallax",
-          "parallax_x": 2,
-          "parallax_y": 0
-        }
+      "room_id": 100,
+      "spawn": [
+        310,
+        120
       ],
-      "colliders": [
-        {
-          "_comment": "Break Stick Cutscene",
-          "x": 675, "y": 0, "w": 30, "h": 200,
-          "action": "cutscene",
-          "cutscene_id": 10
-        },
-        {
-          "_comment": "Sans Between Trees",
-          "x": 1385, "y": 0, "w": 30, "h": 200,
-          "action": "cutscene",
-          "cutscene_id": 20
-        }
+      "side": "left"
+    },
+    {
+      "room_id": 102,
+      "spawn": [
+        140,
+        20
+      ],
+      "side": "down"
+    }
+  ],
+  "sprites": [],
+  "colliders": [
+    {
+      "rect": [
+        1500,
+        180,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        1500,
+        180,
+        20,
+        60
+      ]
+    },
+    {
+      "rect": [
+        1580,
+        160,
+        20,
+        80
+      ]
+    },
+    {
+      "rect": [
+        1580,
+        100,
+        20,
+        80
+      ]
+    },
+    {
+      "rect": [
+        600,
+        100,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        580,
+        80,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        580,
+        60,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        600,
+        60,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        620,
+        60,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        640,
+        60,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        660,
+        60,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        660,
+        80,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        660,
+        100,
+        20,
+        20
       ]
     }
   ]

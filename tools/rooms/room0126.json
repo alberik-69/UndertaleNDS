@@ -1,0 +1,98 @@
+{
+  "bg": "rooms/room0126",
+  "music": "mus_waterfall.wav",
+  "spawn": [
+    140,
+    580
+  ],
+  "exits": [
+    {
+      "room_id": 125,
+      "spawn": [
+        360,
+        20
+      ],
+      "side": "down"
+    },
+    {
+      "room_id": 127,
+      "spawn": [
+        20,
+        100
+      ],
+      "side": "right"
+    }
+  ],
+  "sprites": [
+    {
+      "texture": "room_sprites/savepoint",
+      "pos": [
+        260,
+        100
+      ],
+      "animation": "idle",
+      "action": {
+        "action": "cutscene",
+        "cutscene_id": 100
+      }
+    }
+  ],
+  "colliders": [
+    {
+      "rect": [
+        180,
+        174,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        100,
+        100,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        120,
+        100,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        200,
+        100,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        280,
+        100,
+        40,
+        20
+      ]
+    },
+    {
+      "rect": [
+        200,
+        174,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        280,
+        174,
+        40,
+        20
+      ]
+    }
+  ]
+}

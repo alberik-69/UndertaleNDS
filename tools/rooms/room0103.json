@@ -1,0 +1,45 @@
+{
+  "bg": "rooms/room0103",
+  "music": "mus_quietwater.wav",
+  "spawn": [
+    22,
+    165
+  ],
+  "exits": [
+    {
+      "room_id": 102,
+      "spawn": [
+        280,
+        900
+      ],
+      "side": "left"
+    },
+    {
+      "room_id": 104,
+      "spawn": [
+        20,
+        110
+      ],
+      "side": "right"
+    }
+  ],
+  "sprites": [],
+  "colliders": [
+    {
+      "rect": [
+        0,
+        196,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        0,
+        162,
+        20,
+        20
+      ]
+    }
+  ]
+}

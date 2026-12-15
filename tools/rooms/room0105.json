@@ -1,0 +1,58 @@
+{
+  "bg": "rooms/room0105",
+  "music": "mus_undynetwo.wav",
+  "spawn": [
+    20,
+    60
+  ],
+  "exits": [
+    {
+      "room_id": 104,
+      "spawn": [
+        480,
+        60
+      ],
+      "side": "left"
+    },
+    {
+      "room_id": 106,
+      "spawn": [
+        20,
+        80
+      ],
+      "side": "right"
+    }
+  ],
+  "sprites": [
+    {
+      "texture": "room_sprites/savepoint",
+      "pos": [
+        220,
+        60
+      ],
+      "animation": "idle",
+      "action": {
+        "action": "cutscene",
+        "cutscene_id": 100
+      }
+    }
+  ],
+  "colliders": [
+    {
+      "rect": [
+        0,
+        114,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        0,
+        40,
+        20,
+        20
+      ]
+    }
+  ]
+}

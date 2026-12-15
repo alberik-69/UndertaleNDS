@@ -1,0 +1,58 @@
+{
+  "bg": "rooms/room0081",
+  "music": "mus_waterfall.wav",
+  "spawn": [
+    520,
+    275
+  ],
+  "exits": [
+    {
+      "room_id": 79,
+      "spawn": [
+        20,
+        110
+      ],
+      "side": "left"
+    },
+    {
+      "room_id": 82,
+      "spawn": [
+        15,
+        135
+      ],
+      "side": "right"
+    }
+  ],
+  "sprites": [
+    {
+      "texture": "room_sprites/savepoint",
+      "pos": [
+        495,
+        265
+      ],
+      "animation": "idle",
+      "action": {
+        "action": "cutscene",
+        "cutscene_id": 100
+      }
+    }
+  ],
+  "colliders": [
+    {
+      "rect": [
+        0,
+        260,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        0,
+        315,
+        20,
+        20
+      ]
+    }
+  ]
+}

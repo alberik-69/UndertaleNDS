@@ -13,6 +13,14 @@
         120
       ],
       "side": "left"
+    },
+    {
+      "room_id": 77,
+      "spawn": [
+        20,
+        120
+      ],
+      "side": "right"
     }
   ],
   "sprites": [],

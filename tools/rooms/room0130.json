@@ -1,0 +1,45 @@
+{
+  "bg": "rooms/room0130",
+  "music": "mus_waterfall.wav",
+  "spawn": [
+    140,
+    420
+  ],
+  "exits": [
+    {
+      "room_id": 129,
+      "spawn": [
+        150,
+        540
+      ],
+      "side": "down"
+    },
+    {
+      "room_id": 131,
+      "spawn": [
+        20,
+        120
+      ],
+      "side": "up"
+    }
+  ],
+  "sprites": [],
+  "colliders": [
+    {
+      "rect": [
+        100,
+        0,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        200,
+        0,
+        20,
+        20
+      ]
+    }
+  ]
+}

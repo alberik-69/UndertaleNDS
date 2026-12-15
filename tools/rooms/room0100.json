@@ -1,21 +1,109 @@
 {
-  "parts": [
+  "bg": "rooms/room0100",
+  "music": "mus_quietwater.wav",
+  "spawn": [
+    10,
+    120
+  ],
+  "exits": [
     {
-      "conditions": [],
-      "room_bg": "rooms/room100",
-      "music_path": "mus_tone2.wav",
-      "music_volume": 64,
-      "spawn_x": 73, "spawn_y": 176,
-      "exits": [
-        {
-          "exit_type": "side",
-          "side": "right",
-          "room_id": 101,
-          "spawn_x": 6, "spawn_y": 166
-        }
+      "room_id": 101,
+      "spawn": [
+        20,
+        140
       ],
-      "sprites": [],
-      "colliders": []
+      "side": "right"
+    },
+    {
+      "room_id": 99,
+      "spawn": [
+        280,
+        120
+      ],
+      "side": "left"
+    }
+  ],
+  "sprites": [],
+  "colliders": [
+    {
+      "rect": [
+        240,
+        180,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        160,
+        80,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        0,
+        100,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        0,
+        160,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        80,
+        180,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        160,
+        180,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        260,
+        180,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        260,
+        100,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        80,
+        80,
+        80,
+        20
+      ]
+    },
+    {
+      "rect": [
+        180,
+        80,
+        80,
+        20
+      ]
     }
   ]
 }
