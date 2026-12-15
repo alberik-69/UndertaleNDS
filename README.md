@@ -1,102 +1,59 @@
-# UndertaleNDS
-**This project is currently halted. Progress will be resumed whenever
-possible.**
+# Undertale DSi (TWL-Enhanced Hybrid Fork)
 
-UndertaleNDS is a port of the famous 2015 game by Toby Fox for the NintendoDS.
-It aims to recreate somewhat accurately the mechanics, graphics and gameplay of
-the original, while adapting them to the destination platform as best as
-possible.
+A Nintendo DSi LL (TWL) & Nintendo DS homebrew port of Toby Fox's *Undertale*, forked from [`C3RV1/UndertaleNDS`](https://github.com/C3RV1/UndertaleNDS) (`dev` + `main`) and built with **BlocksDS 2.0.2**.
 
-If you want to get an idea of what the game looks like, you can check out the
-UndertaleNDS - 10 minute gameplay:
-[https://youtu.be/n27m40_RAGQ](https://youtu.be/n27m40_RAGQ),
-although it is quite outdated at the moment.
+> **Zero Copyrighted Assets Included**  
+> This repository contains **only original C++ engine code, room/cutscene definitions, and Python asset-conversion scripts**. To build a playable `.nds` ROM, you must legally own *Undertale* (Steam PC v1.08) and supply your own `data.win` + `.ogg` soundtrack.
 
-If you want to play the game on your own console/emulator, follow the
-[[Creating the ROM]] instructions. If you wish, however, to tinker with the
-source code, or make your own modifications, go to [[Building from source]].
+---
 
-**NOTE: As this repository only contains the original source code, and no
-copyrighted material from the game, the first thing you'll need is to have
-bought the game. Then, get the `data.win` file from the game files (in Steam
-and Windows, located in
-`C:/Program Files/Steam/steamapps/common/Undertale/data.win`). This is the file
-you'll need for creating the ROM or getting the assets for building the game.**
+## What's New in This Fork
 
-*(Also, the compatibility with a `data.win` file from any other version that
-the one mentioned above is not guaranteed.)*
+- **DSi-Enhanced Hybrid ROM (`NTR` + `TWL`)**: Boots in standard DS mode (4 MB RAM / 67 MHz) for broad emulator compatibility (melonDS, RetroArch) while unlocking DSi hardware features (16 MB RAM, 133 MHz ARM9, internal SD card) via BlocksDS.
+- **Blank-SD Save Initialization Fix**: Cleanly initializes `Undertale.sav` on fresh `sd:/` or `fat:/` cards without throwing save-access exceptions.
+- **Complete Ruins Progression (Rooms 0–38)**:
+  - Restores Rooms 0–13 (including the Room 13 rock/spike puzzle) and adds **Rooms 14–38** (`room_ruins12A` through Toriel's House, Basement 1–5, and `room_ruinsexit`), generated directly from Steam `data.win`.
+- **Toriel Boss Encounter**: Full Heartache battle (`spr_torielboss`, fireball helix & sweeping-hand attacks, mercy-avoidance at low HP, 25-turn pacifist spare flow).
+- **Automated `data.win` Pipeline**: Python extractors (`work/convert_ruins.py`, `work/extract_toriel_assets.py`, `work/extract_from_datawin.py`) that pull 1:1 room BGs, solid/door colliders, sprites, fonts, and audio directly from Steam v1.08 `data.win`.
+- **Headless Playtester (`work/playtest.py`)**: Scripted `ctypes` libretro runner (`melondsds_libretro.so`) for automated boot-to-gameplay regression testing and frame capture.
 
-## Creating the ROM
-Download the following files from the latest release: `patcher.exe`,
-`Undertale.nds.patch`, `nitrofs.zip.patch`, `tools.zip.patch`.
-Then, run the `.exe` file, which is just a bundled python script.
+---
 
-Alternatively, you can find the source code that generated the `.exe` file at
-the root of the repository, named `patch.py`. If you prefer to run the python
-script instead, make sure to have `tkinter` installed and all the requirements
-by running:
-```sh
-python -m pip install -r requirements.txt
-```
+## Building from Source
 
-Note: The script has been tested on Python 3.12.
+### Prerequisites
+- **BlocksDS 2.0.2** via [Wonderful Toolchain](https://wonderful.asie.pl/) (`arm-none-eabi-gcc`, `ndstool`, `grit`, `mmutil`, `libnds`, `maxmod`).
+- **Python 3.12+** with `pillow`, `numpy`, `pycryptodome`.
+- **`ffmpeg`** (for converting Steam `.ogg` music to 22.05 kHz stereo PCM `.wav`).
+- A legal copy of **Undertale (Steam Windows v1.08)** (`data.win` + `*.ogg`).
 
-Once you've run the `patcher.exe` file, or the python script, just provide the
-files the program asks for, and it'll create the `.nds` rom automatically.
+### Build Steps
+1. Set your BlocksDS environment:
+   ```bash
+   export WONDERFUL_TOOLCHAIN=/opt/wonderful
+   export BLOCKSDS=/opt/wonderful/thirdparty/blocksds/core
+   export BLOCKSDSEXT=/opt/wonderful/thirdparty/blocksds/external
+   export PATH=/opt/wonderful/bin:/opt/wonderful/toolchain/gcc-arm-none-eabi/bin:$BLOCKSDS/tools/ndstool:$PATH
+   ```
+2. Extract assets from your Steam `data.win` and `.ogg` files into the gitignored `tools/` and `nitrofs/` directories.
+3. Compile assets and build the `.nds` ROM:
+   ```bash
+   cd UndertaleNDS
+   python3 tools/all.py
+   make -j$(nproc)
+   ```
+4. Run `UndertaleNDS.nds` in **melonDS**, **RetroArch (`melondsds`)**, or on a **Nintendo DSi / DSi LL** via TWiLight Menu++.
 
-Note: If you wish to play the game on an emulator, the best one to do so is,
-at the moment, melonDS 0.9.1. Versions after 0.9.1 require you to set up a DLDI
-system for the game to be able to save, so keep that in mind if you decide to
-play in a more recent version.
+---
 
-## Building from source
+## Roadmap
 
-To build the project from the source code, you'll need to have installed the
-[BlocksDS](https://blocksds.skylyrac.net/) development SDK for the NintendoDS.
-Just follow the instructions from the webpage linked. You'll also need Python,
-and the project has been developed with Python 3.12.
-
-Then, proceed by cloning the
-repository, and follow the steps in [[Creating the ROM]] to create the
-`tools` and `nitrofs` folders you'll need to compile the game. Running the
-patcher will also create a `.nds` file, but you can ignore it: it will be
-replaced by a new file once you compile the project.
-The reason you create these folders this way is that they contain copyrighted
-data from the game, and as such can only be created by using the `data.win`
-file.
-
-Then, you can proceed by modifying any of the assets/code from the project.
-The code is structured as such:
-- The `source` and `include` directories contain the C++ code in which the game
-engine is written. It contains an `Engine` subdirectory, which is used for
-handling the interaction with the hardware, and all other directories form the
-actual game logic.
-- The `tools` directory contains all intermediate files which will be converted
-to game assets. These are, for example:
-   - `.png` images for the backgrounds in the `bg` subdirectory.
-   - `.json`/`.png` for sprites (the first file has metadata, like the number
-  of frames, the animations..., while the second one has the actual frames) in
-  the `spr` subdirectory.
-   - `.json` for rooms, which specify the possible transitions to other
-  rooms, the colliders in the room, the sprites to be loaded when the room is
-  entered, the music to be played... in the `rooms` subdirectory.
-  - `.py` scripts (which compile to a binary stream) for cutscenes, located
-  in the `cutscene` subdirectory.
-  - `.txt` for all texts in the game, in the `txt` subdirectory.
-  - `.gmx`/`.png` for fonts, in the `fnt` subdirectory.
-- The `nitrofs` directory contains all the compiled data from the `tools`
-directory, in a format that the game engine supports. The only data specific
-to this directory is the audio from the game as `.wav` files,
-located in the `z_audio` subdirectory.
-
-Once you've made any desired changes to all these assets, you can build the
-game by running `python tools/all.py`, which will convert all the data files
-in the `tools` directory to the corresponding files in the `nitrofs` directory.
-Note that it is normal for this step to generate some errors, specifically when
-trying to process rooms which are not yet finished.
-
-After compiling the assets, build the rom by running `make`.
+- **Phase 1–3 (Current)**: DSi-enhanced hybrid build, blank-SD saves, full Ruins rooms (0–38), Toriel boss battle, automated `data.win` room/sprite extraction.
+- **Phase 4 (Next)**: Remaining Ruins enemies (Whimsun, Moldsmal, Loox, Vegetoid, Migosp, Napstablook) & cutscenes, plus `isDSiMode()` 16 MB RAM / 133 MHz ARM9 optimizations.
+- **Phase 5**: Scale out across **Snowdin → Waterfall → Hotland / CORE → New Home** using the automated `data.win` extractor.
+- **Audio & UI**: ARM7 hardware IMA-ADPCM streaming for BGM + full touchscreen battle controls on the bottom screen.
 
 ## Credits
-Toby Fox - Original game
-Cervi - DS Port
+- Original game: **Toby Fox** & *Undertale* team.
+- Upstream NDS port: **[C3RV1/UndertaleNDS](https://github.com/C3RV1/UndertaleNDS)**.
+- Decompilation reference: **[kittibyte/UndertaleDecomp](https://github.com/kittibyte/UndertaleDecomp)**.
