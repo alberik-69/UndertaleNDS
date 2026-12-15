@@ -6,6 +6,7 @@
 #include "DEBUG_FLAGS.hpp"
 #include "card.hpp"
 #include <string>
+#include <unistd.h>
 
 void SaveData::clear(ClearType clearType) {
   lv = 1;
@@ -31,8 +32,14 @@ bool SaveData::loadData() {
   unsigned char header[4] = {0xDE, 0xAD, 0xBE, 0xEF};
   char expectedHeader[4] = {'U', 'S', 'A', 'V'};
 
-  if (!fCard.open("rb"))
+  if (!fCard.open("rb")) {
+    // If SD/FAT is mounted but Undertale.sav does not exist yet, treat as fresh save.
+    if (access("fat:/", F_OK) == 0 || access("sd:/", F_OK) == 0) {
+      clear(INTERNAL_RESET);
+      return true;
+    }
     return false;
+  }
   
   fCard.seek(0, SEEK_SET);
   fCard.read(header, 4);
