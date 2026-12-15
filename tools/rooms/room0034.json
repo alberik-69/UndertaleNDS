@@ -1,0 +1,53 @@
+{
+  "bg": "rooms/room0034",
+  "music": "mus_intronoise.wav",
+  "spawn": [
+    20,
+    120
+  ],
+  "exits": [
+    {
+      "room_id": 35,
+      "spawn": [
+        20,
+        120
+      ],
+      "side": "right"
+    },
+    {
+      "room_id": 33,
+      "spawn": [
+        450,
+        120
+      ],
+      "side": "left"
+    }
+  ],
+  "sprites": [],
+  "colliders": [
+    {
+      "rect": [
+        0,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        0,
+        160,
+        20,
+        20
+      ]
+    },
+    {
+      "rect": [
+        0,
+        100,
+        20,
+        20
+      ]
+    }
+  ]
+}

@@ -24,9 +24,10 @@ bool CardBuffer::open(const char *mode) {
 
     if (_fatFile)
       return true;
-    else
-      Engine::log_("SaveFile couldn't be opened. Errno: " +
-                   std::to_string(errno));
+    Engine::log_("SaveFile couldn't be opened. Errno: " +
+                 std::to_string(errno));
+    _opened = false;
+    return false;
   }
 
   if (access("sd:/", F_OK) == 0) {
@@ -34,9 +35,10 @@ bool CardBuffer::open(const char *mode) {
     _fatFile = fopen("sd:/Undertale.sav", mode);
     if (_fatFile)
       return true;
-    else
-      Engine::log_("SaveFile couldn't be opened. Errno: " +
-                   std::to_string(errno));
+    Engine::log_("SaveFile couldn't be opened. Errno: " +
+                 std::to_string(errno));
+    _opened = false;
+    return false;
   }
 
   _fatFile = nullptr;
