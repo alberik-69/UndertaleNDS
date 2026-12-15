@@ -13,6 +13,14 @@
         100
       ],
       "side": "down"
+    },
+    {
+      "room_id": 39,
+      "spawn": [
+        50,
+        140
+      ],
+      "side": "up"
     }
   ],
   "sprites": [],
@@ -258,10 +266,10 @@
       ],
       "type": {
         "type": "exit",
-        "room_id": 38,
+        "room_id": 39,
         "spawn": [
-          150,
-          365
+          50,
+          140
         ]
       }
     }

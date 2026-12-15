@@ -1,0 +1,11 @@
+{
+  "bg": "rooms/room0067",
+  "music": "mus_town.wav",
+  "spawn": [
+    40,
+    80
+  ],
+  "exits": [],
+  "sprites": [],
+  "colliders": []
+}
