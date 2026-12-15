@@ -38,7 +38,11 @@
         518,
         124
       ],
-      "animation": "idle"
+      "animation": "idle",
+      "action": {
+        "action": "cutscene",
+        "cutscene_id": 100
+      }
     }
   ],
   "colliders": [

@@ -38,10 +38,35 @@
         80,
         140
       ],
-      "animation": "idle"
+      "animation": "idle",
+      "action": {
+        "action": "cutscene",
+        "cutscene_id": 100
+      }
     }
   ],
   "colliders": [
+    {
+      "only_if": {
+        "flag": 9,
+        "cmp": "==",
+        "val": 0
+      },
+      "then": {
+        "id": 1,
+        "_comment": "Papyrus & Sans sentry station",
+        "rect": [
+          260,
+          100,
+          16,
+          120
+        ],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
+      }
+    },
     {
       "rect": [
         60,

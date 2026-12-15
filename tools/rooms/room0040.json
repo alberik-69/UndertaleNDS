@@ -26,6 +26,27 @@
   "sprites": [],
   "colliders": [
     {
+      "only_if": {
+        "flag": 8,
+        "cmp": "==",
+        "val": 0
+      },
+      "then": {
+        "id": 1,
+        "_comment": "Sans & Papyrus first meet",
+        "rect": [
+          2200,
+          100,
+          16,
+          120
+        ],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
+      }
+    },
+    {
       "rect": [
         2400,
         139,

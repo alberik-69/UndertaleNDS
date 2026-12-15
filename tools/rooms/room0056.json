@@ -30,7 +30,11 @@
         360,
         180
       ],
-      "animation": "idle"
+      "animation": "idle",
+      "action": {
+        "action": "cutscene",
+        "cutscene_id": 100
+      }
     }
   ],
   "colliders": [
