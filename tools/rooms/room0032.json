@@ -2,8 +2,8 @@
   "bg": "rooms/room0032",
   "music": "mus_house1.wav",
   "spawn": [
-    160,
-    120
+    58,
+    180
   ],
   "exits": [
     {
