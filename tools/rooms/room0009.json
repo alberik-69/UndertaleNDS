@@ -1,7 +1,7 @@
 {
   "bg": "rooms/room0009",
   "music": "mus_ruins.wav",
-  "spawn": [0, 0],
+  "spawn": [150, 130],
   "exits": [
     {
       "room_id": 8,
