@@ -126,6 +126,7 @@ class EnemyID(enum.IntEnum):
     FLOWEY = 0
     DUMMY = 1
     FROGGIT_FIRST = 2
+    TORIEL = 3
 
 
 class FloweyCommands(enum.IntEnum):

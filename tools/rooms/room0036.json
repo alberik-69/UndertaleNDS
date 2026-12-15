@@ -18,6 +18,18 @@
   "sprites": [],
   "colliders": [
     {
+      "only_if": {"flag": 7, "cmp": "==", "val": 0},
+      "then": {
+        "id": 1,
+        "_comment": "Toriel boss trigger",
+        "rect": [20, 112, 280, 16],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
+      }
+    },
+    {
       "rect": [
         100,
         160,

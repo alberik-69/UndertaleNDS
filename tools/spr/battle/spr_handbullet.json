@@ -1,0 +1,23 @@
+{
+  "size": [
+    60,
+    40
+  ],
+  "frameCount": 2,
+  "excludeOam": false,
+  "animations": [
+    {
+      "name": "gfx",
+      "frames": [
+        {
+          "frame": 0,
+          "duration": 6
+        },
+        {
+          "frame": 1,
+          "duration": 6
+        }
+      ]
+    }
+  ]
+}

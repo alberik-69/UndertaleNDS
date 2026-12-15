@@ -1,0 +1,117 @@
+{
+  "size": [
+    72,
+    102
+  ],
+  "frameCount": 13,
+  "excludeOam": false,
+  "animations": [
+    {
+      "name": "gfx",
+      "frames": [
+        {
+          "frame": 0,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "side",
+      "frames": [
+        {
+          "frame": 1,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "sidesad",
+      "frames": [
+        {
+          "frame": 2,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "sad",
+      "frames": [
+        {
+          "frame": 3,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "sadhappy",
+      "frames": [
+        {
+          "frame": 4,
+          "duration": 20
+        },
+        {
+          "frame": 5,
+          "duration": 20
+        }
+      ]
+    },
+    {
+      "name": "hurt",
+      "frames": [
+        {
+          "frame": 6,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "reallyhurt",
+      "frames": [
+        {
+          "frame": 7,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "neutral",
+      "frames": [
+        {
+          "frame": 8,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "kneel",
+      "frames": [
+        {
+          "frame": 9,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "kneelsmile",
+      "frames": [
+        {
+          "frame": 10,
+          "duration": 0
+        }
+      ]
+    },
+    {
+      "name": "murdered",
+      "frames": [
+        {
+          "frame": 11,
+          "duration": 20
+        },
+        {
+          "frame": 12,
+          "duration": 20
+        }
+      ]
+    }
+  ]
+}
