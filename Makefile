@@ -175,8 +175,8 @@ DEPS		:= $(OBJS:.o=.d)
 
 all: $(ROM)
 
-# Additional arguments for ndstool (DSi-enhanced hybrid: -uc 2 = DS or DSi)
-NDSTOOL_ARGS	:= -uc 2 -u 00030004 -g UTND HB "UNDERTALE"
+# Additional arguments for ndstool (DSi-enhanced hybrid: -uc 2 = DS or DSi; #### = unencrypted homebrew)
+NDSTOOL_ARGS	:= -uc 2 -u 00030004 -g "\#\#\#\#" HB "UNDERTALE"
 
 ifneq ($(strip $(NITROFSDIR)),)
 NDSTOOL_ARGS	+= -d $(NITROFSDIR)
