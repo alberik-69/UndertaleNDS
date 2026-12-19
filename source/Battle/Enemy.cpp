@@ -5,7 +5,10 @@
 #include "Battle/Enemies/Dummy.hpp"
 #include "Battle/Enemies/Flowey.hpp"
 #include "Battle/Enemies/Froggit.hpp"
+#include "Battle/Enemies/Moldsmal.hpp"
+#include "Battle/Enemies/Napstablook.hpp"
 #include "Battle/Enemies/Toriel.hpp"
+#include "Battle/Enemies/Whimsun.hpp"
 #include "Engine/Audio.hpp"
 #include "Engine/ColorEffects.hpp"
 #include "Engine/DataBank.hpp"
@@ -32,6 +35,12 @@ std::unique_ptr<Enemy> getEnemy(Battle *battle, u16 enemyId) {
     return std::make_unique<Froggit>(battle, true);
   case 3:
     return std::make_unique<Toriel>(battle);
+  case 4:
+    return std::make_unique<Napstablook>(battle);
+  case 5:
+    return std::make_unique<Whimsun>(battle);
+  case 6:
+    return std::make_unique<Moldsmal>(battle);
   default:
     Engine::throw_("Couldn't create enemy: " + std::to_string(enemyId));
     return nullptr;
