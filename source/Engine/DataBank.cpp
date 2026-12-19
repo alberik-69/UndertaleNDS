@@ -104,6 +104,17 @@ std::string DataBank::getText(std::string textPath) {
                      &_data[textPosLen.first + textPosLen.second]);
 }
 
+std::string DataBank::getTextOrDefault(std::string textPath,
+                                       std::string fallback) {
+  auto textKV = _fileTable.find(textPath);
+  if (textKV == _fileTable.end())
+    return fallback;
+
+  auto textPosLen = textKV->second;
+  return std::string(&_data[textPosLen.first],
+                     &_data[textPosLen.first + textPosLen.second]);
+}
+
 const u8 *DataBank::getFile(std::string textPath) {
   auto textKV = _fileTable.find(textPath);
   if (textKV == _fileTable.end())

@@ -80,6 +80,11 @@ bool SaveData::loadData() {
 
   fCard.read(&lastSavedRoom, 2);
   fCard.close();
+
+  if (lastSavedRoom > 300 || hp == 255) {
+    Engine::log_("Save: CORRUPT VALUES, resetting.");
+    clear(INTERNAL_RESET);
+  }
   return true;
 }
 

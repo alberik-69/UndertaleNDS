@@ -52,9 +52,9 @@ void SaveMenu::drawInfo(SaveData &saveData, u8 color) {
   if (saveData.lastSavedRoom != 0) {
     std::string path =
         "room_names/" + std::to_string(saveData.lastSavedRoom) + ".txt";
-    _roomName = textBank.getText(path);
+    _roomName = textBank.getTextOrDefault(path, "--");
   } else {
-    _roomName = "";
+    _roomName = "--";
   }
 
   std::string buffer = std::to_string(saveData.lv);

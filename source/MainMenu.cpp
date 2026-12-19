@@ -43,8 +43,8 @@ void runMainMenu(SaveData &save) {
     Audio2::playBGMusic("mus_menu1.wav", true);
   }
 
-  roomName = textBank.getText(
-      "room_names/" + std::to_string(save.lastSavedRoom) + ".txt");
+  roomName = textBank.getTextOrDefault(
+      "room_names/" + std::to_string(save.lastSavedRoom) + ".txt", "--");
 
   continueText = textBank.getText("main_menu_continue.txt");
   resetText = textBank.getText("main_menu_reset.txt");

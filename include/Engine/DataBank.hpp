@@ -14,6 +14,7 @@ class DataBank {
 public:
   void load(std::string path);
   std::string getText(std::string path);
+  std::string getTextOrDefault(std::string path, std::string fallback);
   const u8 *getFile(std::string path);
   u32 getSize(std::string path);
 
