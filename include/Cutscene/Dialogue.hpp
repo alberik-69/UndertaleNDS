@@ -146,7 +146,8 @@ public:
 
   void doRedraw() override;
   void enableSpeechBubble(const std::string &spritePath, int bubbleX,
-                          int bubbleY, int textX, int textY);
+                          int bubbleY, int textX, int textY,
+                          int maxTextWidth = 76);
   ~DialogueLeftAligned() override;
 
 protected:
@@ -158,6 +159,7 @@ protected:
   int _startingX = 0, _startingY = 0;
   int _lastClearStartingX = 0;
   int _originalStartingX = 0;
+  int _maxTextWidth = 0;
   std::shared_ptr<Engine::Sprite> _bubbleSpr = nullptr;
 };
 

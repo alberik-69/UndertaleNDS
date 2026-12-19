@@ -49,7 +49,8 @@ void DialogueLeftAligned::onClear() {
 
 void DialogueLeftAligned::enableSpeechBubble(const std::string &spritePath,
                                              int bubbleX, int bubbleY,
-                                             int textX, int textY) {
+                                             int textX, int textY,
+                                             int maxTextWidth) {
   _bubbleSpr = std::make_shared<Engine::Sprite>(Engine::AllocatedOAM);
   Engine::spriteLoadTexture(_bubbleSpr, spritePath);
   _bubbleSpr->_wx = bubbleX << 8;
@@ -61,6 +62,7 @@ void DialogueLeftAligned::enableSpeechBubble(const std::string &spritePath,
   _startingY = textY;
   _originalStartingX = textX;
   _lastClearStartingX = textX;
+  _maxTextWidth = maxTextWidth;
   _x = textX;
   _y = textY;
   _textManager->setColor(8); // black text
@@ -75,7 +77,31 @@ DialogueLeftAligned::~DialogueLeftAligned() {
 }
 
 void DialogueLeftAligned::draw(bool draw_, bool clear_) {
-  _textManager->drawGlyph(*_fnt, *(_textPos - 1), _x, _y);
+  (void)draw_;
+  (void)clear_;
+  char c = *(_textPos - 1);
+  if (_maxTextWidth > 0 && _fnt != nullptr) {
+    // Word-wrap cleanly inside speech bubble width
+    if (c == ' ' && _x + _fnt->getGlyphWidth(' ') > _startingX + _maxTextWidth) {
+      _x = _startingX;
+      _y += _lineSpacing;
+      return;
+    }
+    if (_x > _startingX && (_textPos - 1 == _text.begin() || *(_textPos - 2) == ' ' || *(_textPos - 2) == '\n')) {
+      int wordW = 0;
+      for (auto it = _textPos - 1; it != _text.end() && *it != ' ' && *it != '\n' && *it != '@'; ++it) {
+        wordW += _fnt->getGlyphWidth(*it) + 1;
+      }
+      if (_x + wordW > _startingX + _maxTextWidth) {
+        _x = _startingX;
+        _y += _lineSpacing;
+      }
+    } else if (_x > _startingX && _x + _fnt->getGlyphWidth(c) > _startingX + _maxTextWidth) {
+      _x = _startingX;
+      _y += _lineSpacing;
+    }
+  }
+  _textManager->drawGlyph(*_fnt, c, _x, _y);
   _x += 1;
 }
 

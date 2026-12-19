@@ -334,8 +334,31 @@ bool Cutscene::runCommand(u8 cmd) {
             _room->_save.get(), _cutsceneId, _roomId, textId, target,
             targetIdle, targetTalk, typeSnd, font, framesPerLetter, txt,
             heartAlloc, x, y);
-        if (_cBattle != nullptr && !mainScreen)
-          dlg->enableSpeechBubble("battle/spr_blconsm_shrt", 150, 26, 167, 32);
+        if (_cBattle != nullptr && !mainScreen) {
+          int bx = 136, by = 26;
+          std::shared_ptr<Engine::Sprite> spk =
+              target ? target
+                     : (!_cBattle->_enemies.empty()
+                            ? _cBattle->_enemies[0]->getSprite(0)
+                            : nullptr);
+          if (spk != nullptr && spk->_texture != nullptr) {
+            int ex = spk->_wx >> 8;
+            int ey = spk->_wy >> 8;
+            int ew = spk->_texture->getWidth();
+            bx = ex + ew + 4;
+            if (bx < 8)
+              bx = 8;
+            if (bx > 254 - 99)
+              bx = 254 - 99;
+            by = ey + 2;
+            if (by < 4)
+              by = 4;
+            if (by > 190 - 66)
+              by = 190 - 66;
+          }
+          dlg->enableSpeechBubble("battle/spr_blconsm_shrt", bx, by, bx + 17,
+                                  by + 6, 76);
+        }
         _cDialogue = std::move(dlg);
       }
       else if (dialogue_type == DIALOGUE_FLAVOR_TEXT && _cBattle)
