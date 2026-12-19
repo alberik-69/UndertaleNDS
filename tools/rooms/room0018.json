@@ -176,6 +176,20 @@
         40,
         20
       ]
+    },
+    {
+      "id": 200,
+      "_comment": "obj_readable_room1",
+      "rect": [
+        100,
+        80,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
     }
   ]
 }

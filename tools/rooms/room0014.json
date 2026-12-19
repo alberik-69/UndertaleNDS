@@ -149,6 +149,20 @@
         30,
         20
       ]
+    },
+    {
+      "id": 200,
+      "_comment": "obj_cheesetable1",
+      "rect": [
+        180,
+        160,
+        30,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
     }
   ]
 }

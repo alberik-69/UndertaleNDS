@@ -264,6 +264,90 @@
         40,
         18
       ]
+    },
+    {
+      "id": 200,
+      "_comment": "obj_readable_room2",
+      "rect": [
+        65,
+        202,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
+    },
+    {
+      "id": 201,
+      "_comment": "obj_readable_room1",
+      "rect": [
+        70,
+        172,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 201
+      }
+    },
+    {
+      "id": 202,
+      "_comment": "obj_readable_room3",
+      "rect": [
+        90,
+        92,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 202
+      }
+    },
+    {
+      "id": 203,
+      "_comment": "obj_readable_room3",
+      "rect": [
+        90,
+        112,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 203
+      }
+    },
+    {
+      "id": 204,
+      "_comment": "obj_readable_room2",
+      "rect": [
+        142,
+        79,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 204
+      }
+    },
+    {
+      "id": 205,
+      "_comment": "obj_readable_room2",
+      "rect": [
+        162,
+        78,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 205
+      }
     }
   ]
 }

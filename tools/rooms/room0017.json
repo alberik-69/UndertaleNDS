@@ -104,6 +104,62 @@
         40,
         20
       ]
+    },
+    {
+      "id": 200,
+      "_comment": "obj_readable_sign2",
+      "rect": [
+        160,
+        140,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
+    },
+    {
+      "id": 201,
+      "_comment": "obj_smallfrog",
+      "rect": [
+        460,
+        140,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 201
+      }
+    },
+    {
+      "id": 202,
+      "_comment": "obj_smallfrog",
+      "rect": [
+        340,
+        140,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 202
+      }
+    },
+    {
+      "id": 203,
+      "_comment": "obj_readable_room1",
+      "rect": [
+        280,
+        100,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 203
+      }
     }
   ]
 }

@@ -88,6 +88,20 @@
           270
         ]
       }
+    },
+    {
+      "id": 200,
+      "_comment": "obj_smallfrog",
+      "rect": [
+        80,
+        80,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
     }
   ]
 }

@@ -165,7 +165,9 @@ void Player::check_collider_interact() const {
                      collider._y, collider._w, collider._h)) {
       switch (collider._type._type) {
       case RoomColliderType::CUTSCENE:
-        // Cutscene
+        // Interactable cutscenes (id >= 200) require pressing A in check_sprite_interact().
+        if (collider._type._cutscene._cutsceneId >= 200)
+          break;
         if (_room->_cutscene == nullptr)
           _room->_cutscene = std::make_unique<Cutscene>(
               collider._type._cutscene._cutsceneId, _room->_roomId, _room);
@@ -219,6 +221,19 @@ void Player::check_sprite_interact() const {
       if (_room->_cutscene == nullptr)
         _room->_cutscene = std::make_unique<Cutscene>(
             spr._cutscene._cutscene_id, _room->_roomId, _room);
+      return;
+    }
+  }
+  for (auto const &collider : _room->_roomData._roomColliders) {
+    if (!collider._enabled ||
+        collider._type._type != RoomColliderType::CUTSCENE ||
+        collider._type._cutscene._cutsceneId < 200)
+      continue;
+    if (collidesRect(x, y, w, h, collider._x, collider._y, collider._w,
+                     collider._h)) {
+      if (_room->_cutscene == nullptr)
+        _room->_cutscene = std::make_unique<Cutscene>(
+            collider._type._cutscene._cutsceneId, _room->_roomId, _room);
       return;
     }
   }

@@ -210,7 +210,11 @@
       ]
     },
     {
-      "only_if": {"flag": 11, "cmp": "==", "val": 1},
+      "only_if": {
+        "flag": 11,
+        "cmp": "==",
+        "val": 1
+      },
       "then": {
         "rect": [
           146,
@@ -229,7 +233,11 @@
       }
     },
     {
-      "only_if": {"flag": 11, "cmp": "==", "val": 0},
+      "only_if": {
+        "flag": 11,
+        "cmp": "==",
+        "val": 0
+      },
       "then": {
         "id": 1,
         "_comment": "Gate basement stairs until talking to Toriel",
@@ -243,6 +251,34 @@
           "type": "cutscene",
           "cutscene_id": 0
         }
+      }
+    },
+    {
+      "id": 200,
+      "_comment": "obj_readable_room1",
+      "rect": [
+        252,
+        52,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
+    },
+    {
+      "id": 201,
+      "_comment": "obj_readable_room2",
+      "rect": [
+        40,
+        58,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 201
       }
     }
   ]

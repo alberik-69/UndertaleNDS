@@ -429,6 +429,62 @@
         20,
         20
       ]
+    },
+    {
+      "id": 200,
+      "_comment": "obj_readable_room2",
+      "rect": [
+        120,
+        94,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
+    },
+    {
+      "id": 201,
+      "_comment": "obj_readable_room1",
+      "rect": [
+        216,
+        148,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 201
+      }
+    },
+    {
+      "id": 202,
+      "_comment": "obj_readable_room3",
+      "rect": [
+        92,
+        86,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 202
+      }
+    },
+    {
+      "id": 203,
+      "_comment": "obj_pie_pickup",
+      "rect": [
+        142,
+        132,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 203
+      }
     }
   ]
 }

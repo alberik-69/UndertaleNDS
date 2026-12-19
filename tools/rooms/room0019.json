@@ -144,6 +144,34 @@
         360,
         20
       ]
+    },
+    {
+      "id": 200,
+      "_comment": "obj_readable_room1",
+      "rect": [
+        80,
+        100,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 200
+      }
+    },
+    {
+      "id": 201,
+      "_comment": "obj_readable_room1",
+      "rect": [
+        100,
+        100,
+        20,
+        20
+      ],
+      "type": {
+        "type": "cutscene",
+        "cutscene_id": 201
+      }
     }
   ]
 }
