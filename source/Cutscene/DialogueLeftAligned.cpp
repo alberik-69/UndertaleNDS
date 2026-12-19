@@ -43,6 +43,35 @@ void DialogueLeftAligned::onClear() {
   _x = _startingX;
   _y = _startingY;
   _lastClearStartingX = _startingX;
+  if (_bubbleSpr != nullptr)
+    _textManager->setColor(8); // black text inside white speech bubble
+}
+
+void DialogueLeftAligned::enableSpeechBubble(const std::string &spritePath,
+                                             int bubbleX, int bubbleY,
+                                             int textX, int textY) {
+  _bubbleSpr = std::make_shared<Engine::Sprite>(Engine::AllocatedOAM);
+  Engine::spriteLoadTexture(_bubbleSpr, spritePath);
+  _bubbleSpr->_wx = bubbleX << 8;
+  _bubbleSpr->_wy = bubbleY << 8;
+  _bubbleSpr->_layer = 2; // behind BG1 priority-1 text, above BG3 battle bg
+  Engine::spriteSetShown(_bubbleSpr, true);
+
+  _startingX = textX;
+  _startingY = textY;
+  _originalStartingX = textX;
+  _lastClearStartingX = textX;
+  _x = textX;
+  _y = textY;
+  _textManager->setColor(8); // black text
+}
+
+DialogueLeftAligned::~DialogueLeftAligned() {
+  if (_bubbleSpr != nullptr) {
+    Engine::spriteSetShown(_bubbleSpr, false);
+    _textManager->clear();
+    _textManager->setColor(15);
+  }
 }
 
 void DialogueLeftAligned::draw(bool draw_, bool clear_) {
@@ -69,4 +98,6 @@ void DialogueLeftAligned::handleInline(std::string::iterator &pos,
 void DialogueLeftAligned::doRedraw() {
   _startingX = _lastClearStartingX;
   Dialogue::doRedraw();
+  if (_bubbleSpr != nullptr)
+    _textManager->setColor(8);
 }

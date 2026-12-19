@@ -145,6 +145,9 @@ public:
                       s32 startingY);
 
   void doRedraw() override;
+  void enableSpeechBubble(const std::string &spritePath, int bubbleX,
+                          int bubbleY, int textX, int textY);
+  ~DialogueLeftAligned() override;
 
 protected:
   void draw(bool draw_, bool clear_) override;
@@ -155,6 +158,7 @@ protected:
   int _startingX = 0, _startingY = 0;
   int _lastClearStartingX = 0;
   int _originalStartingX = 0;
+  std::shared_ptr<Engine::Sprite> _bubbleSpr = nullptr;
 };
 
 #endif // UNDERTALE_DIALOGUE_HPP

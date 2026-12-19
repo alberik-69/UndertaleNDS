@@ -329,11 +329,15 @@ bool Cutscene::runCommand(u8 cmd) {
             std::move(font), framesPerLetter, txt, heartAlloc,
             std::move(speaker), x, y, std::move(speakerIdle),
             std::move(speakerTalk));
-      else if (dialogue_type == DIALOGUE_LEFT_ALIGNED)
-        _cDialogue = std::make_unique<DialogueLeftAligned>(
+      else if (dialogue_type == DIALOGUE_LEFT_ALIGNED) {
+        auto dlg = std::make_unique<DialogueLeftAligned>(
             _room->_save.get(), _cutsceneId, _roomId, textId, target,
             targetIdle, targetTalk, typeSnd, font, framesPerLetter, txt,
             heartAlloc, x, y);
+        if (_cBattle != nullptr && !mainScreen)
+          dlg->enableSpeechBubble("battle/spr_blconsm_shrt", 150, 26, 167, 32);
+        _cDialogue = std::move(dlg);
+      }
       else if (dialogue_type == DIALOGUE_FLAVOR_TEXT && _cBattle)
         _cDialogue = std::make_unique<FlavorTextDialogue>(
             _cBattle.get(), _cutsceneId, _roomId, textId, typeSnd, font,
