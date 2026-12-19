@@ -47,15 +47,42 @@ void DialogueLeftAligned::onClear() {
     _textManager->setColor(8); // black text inside white speech bubble
 }
 
-void DialogueLeftAligned::enableSpeechBubble(const std::string &spritePath,
-                                             int bubbleX, int bubbleY,
-                                             int textX, int textY,
-                                             int maxTextWidth) {
+void DialogueLeftAligned::updateBubbleAnchor() {
+  if (_bubbleSpr == nullptr || _anchorSpr == nullptr ||
+      _anchorSpr->_texture == nullptr)
+    return;
+  int ex = _anchorSpr->_wx >> 8;
+  int ey = _anchorSpr->_wy >> 8;
+  int ew = _anchorSpr->_texture->getWidth();
+  int bx = ex + ew + 4;
+  if (bx + 99 > 254)
+    bx = 254 - 99;
+  if (bx < 8)
+    bx = 8;
+  int by = ey + 2;
+  if (by + 66 > 190)
+    by = 190 - 66;
+  if (by < 4)
+    by = 4;
+  _bubbleSpr->_wx = bx << 8;
+  _bubbleSpr->_wy = by << 8;
+}
+
+bool DialogueLeftAligned::update() {
+  updateBubbleAnchor();
+  return Dialogue::update();
+}
+
+void DialogueLeftAligned::enableSpeechBubble(
+    const std::string &spritePath, int bubbleX, int bubbleY, int textX,
+    int textY, int maxTextWidth, std::shared_ptr<Engine::Sprite> anchorSpr) {
   _bubbleSpr = std::make_shared<Engine::Sprite>(Engine::AllocatedOAM);
   Engine::spriteLoadTexture(_bubbleSpr, spritePath);
   _bubbleSpr->_wx = bubbleX << 8;
   _bubbleSpr->_wy = bubbleY << 8;
   _bubbleSpr->_layer = 2; // behind BG1 priority-1 text, above BG3 battle bg
+  _anchorSpr = std::move(anchorSpr);
+  updateBubbleAnchor();
   Engine::spriteSetShown(_bubbleSpr, true);
 
   _startingX = textX;

@@ -357,7 +357,7 @@ bool Cutscene::runCommand(u8 cmd) {
               by = 190 - 66;
           }
           dlg->enableSpeechBubble("battle/spr_blconsm_shrt", bx, by, bx + 17,
-                                  by + 6, 76);
+                                  by + 6, 76, spk);
         }
         _cDialogue = std::move(dlg);
       }

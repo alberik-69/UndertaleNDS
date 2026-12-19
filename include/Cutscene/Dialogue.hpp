@@ -145,12 +145,15 @@ public:
                       s32 startingY);
 
   void doRedraw() override;
+  bool update() override;
   void enableSpeechBubble(const std::string &spritePath, int bubbleX,
                           int bubbleY, int textX, int textY,
-                          int maxTextWidth = 76);
+                          int maxTextWidth = 76,
+                          std::shared_ptr<Engine::Sprite> anchorSpr = nullptr);
   ~DialogueLeftAligned() override;
 
 protected:
+  void updateBubbleAnchor();
   void draw(bool draw_, bool clear_) override;
   void onClear() override;
   void onLineBreak() override;
@@ -161,6 +164,7 @@ protected:
   int _originalStartingX = 0;
   int _maxTextWidth = 0;
   std::shared_ptr<Engine::Sprite> _bubbleSpr = nullptr;
+  std::shared_ptr<Engine::Sprite> _anchorSpr = nullptr;
 };
 
 #endif // UNDERTALE_DIALOGUE_HPP
