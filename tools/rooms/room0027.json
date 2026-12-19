@@ -210,19 +210,39 @@
       ]
     },
     {
-      "rect": [
-        146,
-        111,
-        20,
-        20
-      ],
-      "type": {
-        "type": "exit",
-        "room_id": 33,
-        "spawn": [
-          95,
-          113
-        ]
+      "only_if": {"flag": 11, "cmp": "==", "val": 1},
+      "then": {
+        "rect": [
+          146,
+          111,
+          20,
+          20
+        ],
+        "type": {
+          "type": "exit",
+          "room_id": 33,
+          "spawn": [
+            95,
+            113
+          ]
+        }
+      }
+    },
+    {
+      "only_if": {"flag": 11, "cmp": "==", "val": 0},
+      "then": {
+        "id": 1,
+        "_comment": "Gate basement stairs until talking to Toriel",
+        "rect": [
+          146,
+          111,
+          20,
+          20
+        ],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
       }
     }
   ]

@@ -18,6 +18,18 @@
   "sprites": [],
   "colliders": [
     {
+      "id": 1,
+      "_comment": "Spider Bake Sale sign / small web",
+      "rect": [110, 100, 30, 16],
+      "type": {"type": "cutscene", "cutscene_id": 0}
+    },
+    {
+      "id": 2,
+      "_comment": "Spider Cider web",
+      "rect": [190, 100, 30, 16],
+      "type": {"type": "cutscene", "cutscene_id": 1}
+    },
+    {
       "rect": [
         240,
         40,
