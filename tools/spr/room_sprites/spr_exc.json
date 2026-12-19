@@ -1,10 +1,19 @@
 {
-  "size": [10, 10],
+  "size": [
+    20,
+    10
+  ],
   "frameCount": 1,
+  "excludeOam": false,
   "animations": [
     {
       "name": "gfx",
-      "frames": [{"frame": 0, "duration": 0}]
+      "frames": [
+        {
+          "frame": 0,
+          "duration": 0
+        }
+      ]
     }
   ]
 }

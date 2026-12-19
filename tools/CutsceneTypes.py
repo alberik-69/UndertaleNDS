@@ -132,6 +132,9 @@ class EnemyID(enum.IntEnum):
     NAPSTABLOOK = 4
     WHIMSUN = 5
     MOLDSMAL = 6
+    LOOX = 7
+    VEGETOID = 8
+    MIGOSP = 9
 
 
 class FloweyCommands(enum.IntEnum):

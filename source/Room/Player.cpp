@@ -126,6 +126,39 @@ void Player::commit_move(const s32 dx, const s32 dy) {
   for (auto &roomSprite : _room->_sprites) {
     roomSprite.second.commit_player_move();
   }
+
+  // Step-based Ruins random encounters (obj_encounter_ruins1..6)
+  if (_room->_cutscene == nullptr && (dx != 0 || dy != 0)) {
+    static int sEncRoom = -1;
+    static int sEncSteps = 0;
+    static int sEncTarget = 180;
+    u16 rid = _room->_roomId;
+    bool isEncRoom = (rid == 8 || (rid >= 10 && rid <= 13) ||
+                      (rid >= 17 && rid <= 22));
+    if (isEncRoom) {
+      if (sEncRoom != rid) {
+        sEncRoom = rid;
+        sEncSteps = 0;
+        sEncTarget = 140 + (rand() % 100);
+      }
+      sEncSteps++;
+      if (sEncSteps >= sEncTarget) {
+        sEncSteps = 0;
+        sEncTarget = 180 + (rand() % 120);
+        static const u16 kRuins1[] = {2, 5};
+        static const u16 kRuins2[] = {2, 5, 6};
+        static const u16 kRuins3[] = {2, 5, 6, 7, 8, 9};
+        u16 eid = 2;
+        if (rid == 8 || rid == 10 || rid == 11)
+          eid = kRuins1[rand() % 2];
+        else if (rid == 12 || rid == 13)
+          eid = kRuins2[rand() % 3];
+        else
+          eid = kRuins3[rand() % 6];
+        _room->_cutscene = std::make_unique<Cutscene>(eid, 999, _room);
+      }
+    }
+  }
 }
 
 void Player::check_collider_interact() const {

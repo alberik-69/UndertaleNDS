@@ -10,6 +10,8 @@
 #include "Engine/Background.hpp"
 #include "Engine/ColorEffects.hpp"
 #include "Engine/DataBank.hpp"
+#include "Engine/Audio.hpp"
+#include "Engine/WAV.hpp"
 #include "Engine/Font.hpp"
 #include "Engine/Sprite.hpp"
 #include "Engine/TextBGManager.hpp"
@@ -101,8 +103,11 @@ void Battle::loadFromBuffer(BufferReader &br) {
 }
 
 void Battle::enter() {
-  // Classic 3-flash battle entry flicker
+  // Classic 3-flash battle entry flicker with snd_noise
   for (int i = 0; i < 3; i++) {
+    auto noiseSnd = std::make_shared<Audio2::WAV>();
+    noiseSnd->load("snd_noise.wav");
+    Audio2::audioManager.play(std::move(noiseSnd));
     Engine::setScreenBrightness(12);
     Engine::setScreenBrightnessSub(12);
     Engine::tick();

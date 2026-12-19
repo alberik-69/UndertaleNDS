@@ -5,9 +5,12 @@
 #include "Battle/Enemies/Dummy.hpp"
 #include "Battle/Enemies/Flowey.hpp"
 #include "Battle/Enemies/Froggit.hpp"
+#include "Battle/Enemies/Loox.hpp"
+#include "Battle/Enemies/Migosp.hpp"
 #include "Battle/Enemies/Moldsmal.hpp"
 #include "Battle/Enemies/Napstablook.hpp"
 #include "Battle/Enemies/Toriel.hpp"
+#include "Battle/Enemies/Vegetoid.hpp"
 #include "Battle/Enemies/Whimsun.hpp"
 #include "Engine/Audio.hpp"
 #include "Engine/ColorEffects.hpp"
@@ -41,6 +44,12 @@ std::unique_ptr<Enemy> getEnemy(Battle *battle, u16 enemyId) {
     return std::make_unique<Whimsun>(battle);
   case 6:
     return std::make_unique<Moldsmal>(battle);
+  case 7:
+    return std::make_unique<Loox>(battle);
+  case 8:
+    return std::make_unique<Vegetoid>(battle);
+  case 9:
+    return std::make_unique<Migosp>(battle);
   default:
     Engine::throw_("Couldn't create enemy: " + std::to_string(enemyId));
     return nullptr;
@@ -164,6 +173,11 @@ void Enemy::doShake(int counter, int maxCounter) {
 }
 
 void Enemy::doKilledAnimation(int counter, int maxCounter) {
+  if (counter == 1) {
+    auto vapSnd = std::make_shared<Audio2::WAV>();
+    vapSnd->load("snd_vaporized.wav");
+    Audio2::audioManager.play(std::move(vapSnd));
+  }
   setSpritesForMosaicAndTransparency();
   s32 mosaic = ((0xF << 8) * counter) / maxCounter;
   Engine::objMosaicW = mosaic;
