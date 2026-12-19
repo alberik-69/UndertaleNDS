@@ -108,6 +108,20 @@ int init() {
   return 0;
 }
 
+static int sShakeAmp = 0;
+static int sShakeFrames = 0;
+static int sShakeMaxFrames = 1;
+
+void triggerScreenShake(int amp, int frames) {
+  if (frames <= 0 || amp <= 0)
+    return;
+  if (amp >= sShakeAmp || sShakeFrames == 0) {
+    sShakeAmp = amp;
+    sShakeFrames = frames;
+    sShakeMaxFrames = frames;
+  }
+}
+
 ITCM_CODE
 void tick() {
   main3dSpr.sendToGeometryEngine();
@@ -117,9 +131,24 @@ void tick() {
   swiWaitForVBlank();
   
   OAMManagerSub.draw(); // Update oam in v-blank
+
+  int shakeX = 0, shakeY = 0;
+  if (sShakeFrames > 0) {
+    int damped = (sShakeAmp * sShakeFrames) / sShakeMaxFrames;
+    if (damped < 1)
+      damped = 1;
+    shakeX = ((sShakeFrames & 1) ? damped : -damped);
+    shakeY = ((sShakeFrames & 2) ? damped / 2 : -damped / 2);
+    sShakeFrames--;
+    if (sShakeFrames == 0)
+      sShakeAmp = 0;
+  }
+
   // TODO: Scroll and bg3 negative? Sub screen?
-  REG_BG3X = bg3ScrollX;
-  REG_BG3Y = bg3ScrollY;
+  REG_BG3X = bg3ScrollX + (shakeX << 8);
+  REG_BG3Y = bg3ScrollY + (shakeY << 8);
+  REG_BG1HOFS = shakeX;
+  REG_BG1VOFS = shakeY;
   REG_BG3PA = bg3Pa;
   REG_BG3PB = bg3Pb;
   REG_BG3PC = bg3Pc;

@@ -1,6 +1,7 @@
 #include "Battle/BattleAttacks/NapstablookAttack.hpp"
 #include "Battle/Battle.hpp"
 #include "Engine/Audio.hpp"
+#include "Engine/Engine.hpp"
 #include "Engine/WAV.hpp"
 #include "Engine/math.hpp"
 #include "Save.hpp"
@@ -32,8 +33,11 @@ void NapstablookAttack::spawnTear() {
 
 bool NapstablookAttack::update() {
   _timer++;
-  if (_invulnFrames > 0)
+  if (_invulnFrames > 0) {
     _invulnFrames--;
+    Engine::spriteSetShown(_battle->_playerSpr,
+                           _invulnFrames == 0 || ((_invulnFrames / 4) % 2 == 0));
+  }
 
   if (_timer % 16 == 1 && _timer < kMaxTimer - 20)
     spawnTear();
@@ -57,7 +61,8 @@ bool NapstablookAttack::update() {
       if (distSquared_fp(tx, ty, hx, hy) <= (6 * 6) << 8) {
         t.active = false;
         Engine::spriteSetShown(t.spr, false);
-        _invulnFrames = 30;
+        _invulnFrames = 45;
+        Engine::triggerScreenShake(4, 10);
         if (_battle->_save->hp > 3)
           _battle->_save->hp -= 3;
         else

@@ -63,6 +63,7 @@ class CutsceneCommands(enum.IntEnum):
     DARKEN_MAIN_BG3 = 43
     DISABLE_COLOR_EFFECTS = 44
     ADD_ITEM = 45
+    SCREEN_SHAKE = 46
     DEBUG = 0xff  # Done
 
 
@@ -561,5 +562,11 @@ class Cutscene:
     def add_item(self, item_id: int):
         self.write_header(CutsceneCommands.ADD_ITEM)
         self.wtr.write_uint8(item_id)
+        return self.end_command()
+
+    def screen_shake(self, amp: int = 4, frames: int = 12):
+        self.write_header(CutsceneCommands.SCREEN_SHAKE)
+        self.wtr.write_uint8(amp)
+        self.wtr.write_uint16(frames)
         return self.end_command()
 

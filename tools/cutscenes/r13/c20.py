@@ -15,5 +15,6 @@ def cutscene(c: Cutscene):
         c.set_animation(Target(TargetType.SPRITE, i), "down")
     c.set_collider_enabled(3, False)
     c.play_sfx("snd_screenshake.wav")
+    c.screen_shake(5, 18)
 
     c.bind(not_done)

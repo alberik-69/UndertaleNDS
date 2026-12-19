@@ -95,6 +95,7 @@ void Enemy::doSlash(s32 x, s32 y, int counter, int maxCounter) {
 }
 
 void Enemy::slashFinished() {
+  Engine::triggerScreenShake(4, 8);
   auto damageSnd = std::make_shared<Audio2::WAV>();
   damageSnd->load("snd_damage.wav");
   Audio2::audioManager.play(std::move(damageSnd));

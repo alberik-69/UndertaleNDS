@@ -1,6 +1,7 @@
 #include "Battle/BattleAttacks/TorielAttack.hpp"
 #include "Battle/Battle.hpp"
 #include "Engine/Audio.hpp"
+#include "Engine/Engine.hpp"
 #include "Engine/WAV.hpp"
 #include "Engine/math.hpp"
 #include "Save.hpp"
@@ -83,7 +84,8 @@ void TorielAttack::checkCollision(FireBullet &b) {
       return;
     b.active = false;
     Engine::spriteSetShown(b.spr, false);
-    _invulnFrames = 30;
+    _invulnFrames = 45;
+    Engine::triggerScreenShake(4, 10);
 
     if (_battle->_save->hp > 5)
       _battle->_save->hp -= 5;
@@ -99,8 +101,11 @@ void TorielAttack::checkCollision(FireBullet &b) {
 
 bool TorielAttack::update() {
   _timer++;
-  if (_invulnFrames > 0)
+  if (_invulnFrames > 0) {
     _invulnFrames--;
+    Engine::spriteSetShown(_battle->_playerSpr,
+                           _invulnFrames == 0 || ((_invulnFrames / 4) % 2 == 0));
+  }
 
   if (_pattern == TorielAttackPattern::HELIX_RAIN ||
       _pattern == TorielAttackPattern::MERCY_AVOID) {

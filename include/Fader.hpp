@@ -5,7 +5,7 @@
 #ifndef UNDERTALE_FADER_HPP
 #define UNDERTALE_FADER_HPP
 
-constexpr int kFadeFrames = 20;
+constexpr int kFadeFrames = 8;
 enum class FadeType {
   NO_FADE,
   FADE_IN,

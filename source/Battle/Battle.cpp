@@ -8,6 +8,7 @@
 #include "Battle/FlavorTextDialogue.hpp"
 #include "Cutscene/Cutscene.hpp"
 #include "Engine/Background.hpp"
+#include "Engine/ColorEffects.hpp"
 #include "Engine/DataBank.hpp"
 #include "Engine/Font.hpp"
 #include "Engine/Sprite.hpp"
@@ -100,6 +101,17 @@ void Battle::loadFromBuffer(BufferReader &br) {
 }
 
 void Battle::enter() {
+  // Classic 3-flash battle entry flicker
+  for (int i = 0; i < 3; i++) {
+    Engine::setScreenBrightness(12);
+    Engine::setScreenBrightnessSub(12);
+    Engine::tick();
+    Engine::tick();
+    Engine::setScreenBrightness(0);
+    Engine::setScreenBrightnessSub(0);
+    Engine::tick();
+    Engine::tick();
+  }
   _battleBackground.loadBgTextSub();
   for (auto &c : _enemies)
     c->enter();

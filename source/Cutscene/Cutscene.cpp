@@ -506,6 +506,15 @@ bool Cutscene::runCommand(u8 cmd) {
     }
     break;
   }
+  case CMD_SCREEN_SHAKE: {
+    debug_cutscene("CMD_SCREEN_SHAKE");
+    u8 amp = 4;
+    u16 frames = 12;
+    _commandData.read(&amp, 1);
+    _commandData.read(&frames, 2);
+    Engine::triggerScreenShake(amp, frames);
+    break;
+  }
   case CMD_CMP_ENEMY_HP: {
     debug_cutscene("CMD_CMP_ENEMY_HP");
     u8 enemyIdx, comparator;

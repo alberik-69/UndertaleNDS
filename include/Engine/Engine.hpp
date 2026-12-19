@@ -10,6 +10,7 @@
 namespace Engine {
     int init();
     void tick();
+    void triggerScreenShake(int amp, int frames);
 
     inline void log_(std::string message) {
         nocashMessage(message.c_str());
