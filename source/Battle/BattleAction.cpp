@@ -106,8 +106,7 @@ void BattleAction::enter(BattleActionState state) {
     Engine::spriteLoadTexture(_attackSpr, "battle/spr_targetchoice");
     Engine::spriteSetShown(_attackSpr, true);
     _attackSpr->_wx = 0;
-    _attackSpr->_wy = ((192 * 3 / 2 - _attackSpr->_texture->getHeight()) / 2)
-                      << 8;
+    _attackSpr->_wy = (96 - _attackSpr->_texture->getHeight() / 2) << 8;
     break;
   case CHOOSING_ITEM:
     Engine::spriteSetShown(_smallHeartSpr, false);

@@ -31,6 +31,7 @@ bool Battle::moveOutBattleRect() {
   Engine::textMain.drawHollowRect(
       x - kFlavorRectWidth, y - kFlavorRectWidth, w + kFlavorRectWidth * 2,
       h + kFlavorRectWidth * 2, kFlavorRectWidth, 0);
+  Engine::textMain.clearRect(0, 0, 256, 150);
   _moveCounter--;
   getMoveRect(x, y, w, h, _moveCounter, kMoveFrames);
   Engine::textMain.drawHollowRect(

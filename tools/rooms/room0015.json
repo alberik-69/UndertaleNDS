@@ -28,7 +28,7 @@
       "only_if": {"flag": 12, "cmp": "==", "val": 0},
       "then": {
         "texture": "room_sprites/spr_napstablook_d",
-        "pos": [160, 100],
+        "pos": [160, 114],
         "animation": "gfx",
         "action": {"action": "cutscene", "cutscene_id": 0}
       }
@@ -40,7 +40,7 @@
       "then": {
         "id": 1,
         "_comment": "Napstablook blocking path",
-        "rect": [156, 98, 22, 34],
+        "rect": [150, 120, 26, 40],
         "type": {"type": "cutscene", "cutscene_id": 0}
       }
     },
