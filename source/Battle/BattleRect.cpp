@@ -23,6 +23,7 @@ bool Battle::moveInBattleRect() {
 
 bool Battle::moveOutBattleRect() {
   if (_moveCounter == 0) {
+    Engine::spriteSetShown(_playerSpr, true);
     return true;
   }
   int x, y, w, h;
@@ -35,6 +36,8 @@ bool Battle::moveOutBattleRect() {
   Engine::textMain.drawHollowRect(
       x - kFlavorRectWidth, y - kFlavorRectWidth, w + kFlavorRectWidth * 2,
       h + kFlavorRectWidth * 2, kFlavorRectWidth, 15);
+  if (_moveCounter == 0)
+    Engine::spriteSetShown(_playerSpr, true);
   return _moveCounter == 0;
 }
 

@@ -7,7 +7,7 @@
 #include <cstdio>
 #include <memory>
 
-constexpr bool enableAdpcm = false;
+constexpr bool enableAdpcm = true;
 
 namespace Audio2 {
 void WAV::load(const std::string &name) {

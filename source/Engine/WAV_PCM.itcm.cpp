@@ -31,8 +31,18 @@ void WAV::progress_pcm8_stereo(u16 samples) {
     }
   }
 
-  DC_FlushRange(leftBuffer + _sampleBufferPos, samples);
-  DC_FlushRange(rightBuffer + _sampleBufferPos, samples);
+  u32 start = _sampleBufferPos % kAudioBuffer;
+  if (start + samples <= kAudioBuffer) {
+    DC_FlushRange(leftBuffer + start, samples);
+    DC_FlushRange(rightBuffer + start, samples);
+  } else {
+    u32 first = kAudioBuffer - start;
+    u32 rest = samples - first;
+    DC_FlushRange(leftBuffer + start, first);
+    DC_FlushRange(leftBuffer, rest);
+    DC_FlushRange(rightBuffer + start, first);
+    DC_FlushRange(rightBuffer, rest);
+  }
 }
 
 void WAV::progress_pcm16_mono(u16 samples) {
@@ -61,7 +71,17 @@ void WAV::progress_pcm16_stereo(u16 samples) {
     }
   }
 
-  DC_FlushRange(leftBuffer + _sampleBufferPos % kAudioBuffer, samples * 2);
-  DC_FlushRange(rightBuffer + _sampleBufferPos % kAudioBuffer, samples * 2);
+  u32 start = _sampleBufferPos % kAudioBuffer;
+  if (start + samples <= kAudioBuffer) {
+    DC_FlushRange(leftBuffer + start, samples * 2);
+    DC_FlushRange(rightBuffer + start, samples * 2);
+  } else {
+    u32 first = kAudioBuffer - start;
+    u32 rest = samples - first;
+    DC_FlushRange(leftBuffer + start, first * 2);
+    DC_FlushRange(leftBuffer, rest * 2);
+    DC_FlushRange(rightBuffer + start, first * 2);
+    DC_FlushRange(rightBuffer, rest * 2);
+  }
 }
 } // namespace Audio2

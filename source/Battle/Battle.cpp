@@ -118,8 +118,8 @@ void Battle::showHp() {
     return;
   // TODO: Maybe render hp with font, instead of baking to background?
 
-  constexpr int kHPx = 114, kHPy = 154, kHPw = 18, kHPh = 14;
-  constexpr int kPadding = 6, kTxtYOff = 0, kTotalWidth = 96;
+  constexpr int kHPx = 126, kHPy = 154, kHPw = 18, kHPh = 14;
+  constexpr int kPadding = 6, kTxtYOff = 0, kTotalWidth = 84;
 
   Engine::textMain.clearRect(kHPx, kHPy, kTotalWidth, kHPh);
   Engine::textMain.drawHpBar(_save->hp, _save->maxHp, kHPx, kHPy, kHPw,

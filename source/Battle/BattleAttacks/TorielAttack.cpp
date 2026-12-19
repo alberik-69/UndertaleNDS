@@ -19,6 +19,8 @@ TorielAttack::TorielAttack(Battle *battle, TorielAttackPattern pattern)
     return;
   }
 
+  Engine::spriteSetShown(_battle->_playerSpr, true);
+
   if (_pattern == TorielAttackPattern::SWEEPING_HAND) {
     _maxTimer = 200;
     _handSpr = std::make_shared<Engine::Sprite>(Engine::Allocated3D);

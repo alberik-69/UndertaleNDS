@@ -71,6 +71,10 @@
       "animation": "up",
       "collider": {
         "rect": [0, 0, 20, 18]
+      },
+      "action": {
+        "action": "cutscene",
+        "cutscene_id": 10
       }
     },
     {

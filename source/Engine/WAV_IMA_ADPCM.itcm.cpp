@@ -101,7 +101,15 @@ void WAV::progress_ima_adpcm_mono(u16 samples) {
     leftBuffer[(_sampleBufferPos + i) % kAudioBuffer] = sample;
   }
 
-  DC_FlushRange(leftBuffer + _sampleBufferPos % kAudioBuffer, samples * 2);
+  u32 start = _sampleBufferPos % kAudioBuffer;
+  if (start + samples <= kAudioBuffer) {
+    DC_FlushRange(leftBuffer + start, samples * 2);
+  } else {
+    u32 first = kAudioBuffer - start;
+    u32 rest = samples - first;
+    DC_FlushRange(leftBuffer + start, first * 2);
+    DC_FlushRange(leftBuffer, rest * 2);
+  }
 }
 
 void WAV::progress_ima_adpcm_stereo(u16 samples) {
@@ -149,7 +157,17 @@ void WAV::progress_ima_adpcm_stereo(u16 samples) {
     }
   }
 
-  DC_FlushRange(leftBuffer + _sampleBufferPos % kAudioBuffer, samples * 2);
-  DC_FlushRange(rightBuffer + _sampleBufferPos % kAudioBuffer, samples * 2);
+  u32 start = _sampleBufferPos % kAudioBuffer;
+  if (start + samples <= kAudioBuffer) {
+    DC_FlushRange(leftBuffer + start, samples * 2);
+    DC_FlushRange(rightBuffer + start, samples * 2);
+  } else {
+    u32 first = kAudioBuffer - start;
+    u32 rest = samples - first;
+    DC_FlushRange(leftBuffer + start, first * 2);
+    DC_FlushRange(leftBuffer, rest * 2);
+    DC_FlushRange(rightBuffer + start, first * 2);
+    DC_FlushRange(rightBuffer, rest * 2);
+  }
 }
 } // namespace Audio2

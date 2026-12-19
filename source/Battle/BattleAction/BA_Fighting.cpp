@@ -28,9 +28,6 @@ bool BattleAction::updateFighting() {
     Engine::log_("Damage " + std::to_string(damage));
 
     enemy->doDamage(damage);
-    enemy->_hp -= damage;
-    if (enemy->_hp < 0)
-      enemy->_hp = 0;
     enter(SHOWING_DAMAGE);
     return false;
   }

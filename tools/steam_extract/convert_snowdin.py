@@ -92,7 +92,7 @@ class DataWin:
             pos += 8 + s
 
         self._txtr_cache = {}
-        self.obj_names, self.obj_sprs = self._load_objt()
+        self.obj_names, self.obj_sprs, self.obj_vis = self._load_objt()
         self.bgnds = self._load_bgnd()
         self.sprts = self._load_sprt()
         self.rooms = self._load_rooms()
@@ -127,12 +127,13 @@ class DataWin:
     def _load_objt(self):
         off, _ = self.chunks["OBJT"]
         cnt = self.u32(off)
-        names, sprs = [], []
+        names, sprs, vis = [], [], []
         for i in range(cnt):
             p = self.u32(off + 4 + 4 * i)
             names.append(self.cstr(self.u32(p)))
             sprs.append(struct.unpack_from("<i", self.data, p + 4)[0])
-        return names, sprs
+            vis.append(self.u32(p + 8) != 0)
+        return names, sprs, vis
 
     def _load_bgnd(self):
         off, _ = self.chunks["BGND"]
@@ -182,6 +183,7 @@ class DataWin:
                 objs.append({
                     "name": self.obj_names[oid],
                     "spr_id": self.obj_sprs[oid],
+                    "vis": self.obj_vis[oid],
                     "x": x, "y": y, "sx": sx, "sy": sy,
                 })
 
@@ -244,9 +246,14 @@ def render_room_bg(dw: DataWin, room: dict, out_png: str) -> None:
         "obj_sansmusic", "obj_savepoint", "obj_npc_marker", "obj_plot",
         "obj_unfader", "obj_readable", "obj_interactable", "obj_trigger",
         "obj_event", "obj_trophy", "obj_fader", "obj_boundary", "obj_warp",
+        "obj_stair", "obj_downstairs",
+        "obj_papyrus", "obj_sans", "obj_toriel", "obj_toroverworld",
+        "obj_undyne", "obj_napstablook", "obj_alphys", "obj_mettaton",
+        "obj_asgore", "obj_flowey", "obj_froggit", "obj_smallfrog", "obj_dummy",
     )
     for o in room["objs"]:
-        if o["spr_id"] < 0 or any(o["name"].startswith(p) for p in skip_prefixes):
+        nl = o["name"].lower()
+        if not o["vis"] or o["spr_id"] < 0 or any(nl.startswith(p) for p in skip_prefixes) or "npc" in nl:
             continue
         _, sw, sh, tp0 = dw.sprts[o["spr_id"]]
         if tp0 == 0:
@@ -374,15 +381,28 @@ def main():
 
         colliders = []
         for o in r["objs"]:
-            if o["name"].startswith(("obj_solid", "obj_sdl", "obj_sdr", "obj_sul", "obj_sur", "obj_plotwall")):
+            on = o["name"]
+            if on.startswith(("obj_solid", "obj_sdl", "obj_sdr", "obj_sul", "obj_sur", "obj_plotwall")) or on == "obj_savepoint":
                 if o["spr_id"] >= 0:
                     _, bw, bh, _ = dw.sprts[o["spr_id"]]
                 else:
                     bw, bh = 20, 20
-                cw = max(1, int(round(bw * abs(o["sx"]))))
-                ch = max(1, int(round(bh * abs(o["sy"]))))
-                x = max(0, o["x"])
-                y = max(0, o["y"])
+                x, y = o["x"], o["y"]
+                if on == "obj_solidlong":
+                    cw = r["w"] - x
+                    ch = max(1, int(round(bh * abs(o["sy"]))))
+                elif on == "obj_solidlongleft":
+                    cw = x + bw
+                    x = 0
+                    ch = max(1, int(round(bh * abs(o["sy"]))))
+                elif on == "obj_solidtall":
+                    cw = max(1, int(round(bw * abs(o["sx"]))))
+                    ch = r["h"] - y
+                else:
+                    cw = max(1, int(round(bw * abs(o["sx"]))))
+                    ch = max(1, int(round(bh * abs(o["sy"]))))
+                x = max(0, x)
+                y = max(0, y)
                 if x < r["w"] and y < r["h"]:
                     cw = min(cw, r["w"] - x)
                     ch = min(ch, r["h"] - y)

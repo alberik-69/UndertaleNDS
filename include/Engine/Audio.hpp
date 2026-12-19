@@ -19,7 +19,7 @@ void exitAudioCritical(int old);
 
 class AudioManager;
 
-constexpr int kAudioBuffer = 0x400; // in samples, better if it's a power of 2
+constexpr int kAudioBuffer = 0x1000; // in samples, better if it's a power of 2
 constexpr int kTimerCounter = 0;
 constexpr int kTimerIrq = 1;
 

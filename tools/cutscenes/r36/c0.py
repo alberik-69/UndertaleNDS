@@ -89,6 +89,8 @@ def cutscene(c: Cutscene):
     c.bind(attack_phase)
     c.bind(attack_phase_from_check)
     c.bind(attack_phase_from_talk)
+    c.dialogue_flavor(40, type_sound="snd_txttor.wav")
+    c.wait(WaitTypes.DIALOGUE)
     c.start_battle_attacks()
     c.wait(WaitTypes.BATTLE_ATTACK)
     c.jump(loop_pos)
