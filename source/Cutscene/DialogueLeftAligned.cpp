@@ -55,13 +55,13 @@ void DialogueLeftAligned::updateBubbleAnchor() {
   int ey = _anchorSpr->_wy >> 8;
   int ew = _anchorSpr->_texture->getWidth();
   int bx = ex + ew + 4;
-  if (bx + 99 > 254)
-    bx = 254 - 99;
+  if (bx + 76 > 254)
+    bx = 254 - 76;
   if (bx < 8)
     bx = 8;
   int by = ey + 2;
-  if (by + 66 > 190)
-    by = 190 - 66;
+  if (by + 48 > 190)
+    by = 190 - 48;
   if (by < 4)
     by = 4;
   _bubbleSpr->_wx = bx << 8;
@@ -128,7 +128,7 @@ void DialogueLeftAligned::draw(bool draw_, bool clear_) {
       _y += _lineSpacing;
     }
   }
-  if (_bubbleSpr != nullptr && _y > _startingY + 42) {
+  if (_bubbleSpr != nullptr && _y > _startingY + 30) {
     _textManager->clear();
     _x = _startingX;
     _y = _startingY;
@@ -141,7 +141,7 @@ void DialogueLeftAligned::draw(bool draw_, bool clear_) {
 void DialogueLeftAligned::onLineBreak() {
   Dialogue::onLineBreak();
   _x = _startingX;
-  if (_bubbleSpr != nullptr && _y > _startingY + 42) {
+  if (_bubbleSpr != nullptr && _y > _startingY + 30) {
     _textManager->clear();
     _y = _startingY;
     _textManager->setColor(8);

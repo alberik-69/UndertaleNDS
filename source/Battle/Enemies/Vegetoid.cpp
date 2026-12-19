@@ -1,4 +1,6 @@
 #include "Battle/Enemies/Vegetoid.hpp"
+#include "Battle/Battle.hpp"
+#include "Battle/BattleAttacks/RuinsEnemyAttack.hpp"
 #include "Engine/Sprite.hpp"
 #include <memory>
 
@@ -38,6 +40,11 @@ bool Vegetoid::canBeSpared() { return _canBeSpared; }
 void Vegetoid::doAct(int actId) {
   if (static_cast<VegetoidActs>(actId) == VegetoidActs::DINNER)
     _canBeSpared = true;
+}
+
+std::unique_ptr<BattleAttack> Vegetoid::getBattleAttack() {
+  return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
+      _battle, BtlAttacks::RuinsAttackKind::VEGETOID);
 }
 
 void Vegetoid::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

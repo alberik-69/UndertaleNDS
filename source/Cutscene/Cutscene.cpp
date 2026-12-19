@@ -334,7 +334,8 @@ bool Cutscene::runCommand(u8 cmd) {
             _room->_save.get(), _cutsceneId, _roomId, textId, target,
             targetIdle, targetTalk, typeSnd, font, framesPerLetter, txt,
             heartAlloc, x, y);
-        if (_cBattle != nullptr && !mainScreen) {
+        if (_cBattle != nullptr && !mainScreen &&
+            font.find("big") == std::string::npos) {
           int bx = 136, by = 26;
           std::shared_ptr<Engine::Sprite> spk =
               target ? target
@@ -348,16 +349,16 @@ bool Cutscene::runCommand(u8 cmd) {
             bx = ex + ew + 4;
             if (bx < 8)
               bx = 8;
-            if (bx > 254 - 99)
-              bx = 254 - 99;
+            if (bx > 254 - 76)
+              bx = 254 - 76;
             by = ey + 2;
             if (by < 4)
               by = 4;
-            if (by > 190 - 66)
-              by = 190 - 66;
+            if (by > 190 - 48)
+              by = 190 - 48;
           }
-          dlg->enableSpeechBubble("battle/spr_blconsm_shrt", bx, by, bx + 17,
-                                  by + 6, 76, spk);
+          dlg->enableSpeechBubble("battle/spr_blconsm_shrt", bx, by, bx + 13,
+                                  by + 5, 58, spk);
         }
         _cDialogue = std::move(dlg);
       }

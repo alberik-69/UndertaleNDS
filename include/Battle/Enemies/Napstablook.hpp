@@ -12,6 +12,7 @@ class Napstablook : public Enemy {
 public:
   explicit Napstablook(Battle *battle);
   void enter() final;
+  void update() final;
   bool damageAnimation() final;
   bool canBeSpared() final;
   void doAct(int actId) final;
@@ -28,6 +29,7 @@ private:
   static constexpr int kX = 99, kY = 30;
   std::shared_ptr<Engine::Sprite> _spr;
   int _cheerCount = 0;
+  int _animTimer = 0;
 };
 
 #endif

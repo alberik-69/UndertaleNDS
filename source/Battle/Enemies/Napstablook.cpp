@@ -2,6 +2,7 @@
 #include "Battle/Battle.hpp"
 #include "Battle/BattleAttacks/NapstablookAttack.hpp"
 #include "Engine/Sprite.hpp"
+#include <cmath>
 #include <memory>
 
 Napstablook::Napstablook(Battle *battle) : Enemy(battle) {
@@ -22,6 +23,13 @@ Napstablook::Napstablook(Battle *battle) : Enemy(battle) {
 }
 
 void Napstablook::enter() { Engine::spriteSetShown(_spr, true); }
+
+void Napstablook::update() {
+  _animTimer++;
+  int bob = static_cast<int>(std::sin(_animTimer * 0.06f) * 4.0f);
+  _spr->_wy = (kY + bob) << 8;
+  _spr->setFrame((_animTimer / 18) % 2);
+}
 
 std::shared_ptr<Engine::Sprite> Napstablook::getSprite(u8 spriteId) {
   (void)spriteId;

@@ -19,9 +19,18 @@ def cutscene(c: Cutscene):
     c.start_bgm("mus_battle1.wav", True)
     c.wait(WaitTypes.ENTER)
 
+    loop_pos = c.wtr.tell()
     c.battle_action(6)
     c.wait(WaitTypes.BATTLE_ACTION)
 
+    c.cmp_enemy_hp(0, "<=", 0)
+    won_jump = c.jump_if()
+
+    c.start_battle_attacks()
+    c.wait(WaitTypes.BATTLE_ATTACK)
+    c.jump(loop_pos)
+
+    c.bind(won_jump)
     c.stop_bgm()
     c.exit_battle(won=True)
     c.wait(WaitTypes.EXIT)

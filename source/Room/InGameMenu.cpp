@@ -29,6 +29,7 @@ void InGameMenu::hide() {
   if (!_shown)
     return;
   _shown = false;
+  _inTorielPhone = false;
   Engine::textSub.clear();
   Engine::clearSub();
   Engine::spriteSetShown(_selectedMenuHeartSpr, false);
@@ -133,10 +134,17 @@ void InGameMenu::clipOption() {
     if (_optionSelected > _optionCount - _itemPage * 2 - 1)
       _optionSelected = _optionCount - _itemPage * 2 - 1;
   } else {
-    for (_optionCount = 0; _save->cell[_optionCount] != 0; _optionCount++)
-      ;
-    if (_optionSelected > _optionCount - 1)
-      _optionSelected = _optionCount - 1;
+    if (!_inTorielPhone) {
+      _optionCount = 1;
+      _optionSelected = 0;
+    } else {
+      for (_optionCount = 0; _save->cell[_optionCount] != 0; _optionCount++)
+        ;
+      if (_optionCount == 0)
+        _optionSelected = 0;
+      else if (_optionSelected > _optionCount - 1)
+        _optionSelected = _optionCount - 1;
+    }
   }
 }
 
@@ -201,6 +209,14 @@ void InGameMenu::drawCell() {
 void InGameMenu::drawCellPage() {
   int x, y = kItemsY;
 
+  if (!_inTorielPhone) {
+    const char *contact = "Toriel's Phone";
+    x = kItemsX;
+    for (const char *p = contact; *p != 0; p++)
+      Engine::textSub.drawGlyph(*_fnt, *p, x, y);
+    return;
+  }
+
   for (int i = 0; i < _optionCount; i++) {
     int cellOption = _save->cell[i];
 
@@ -234,6 +250,13 @@ void InGameMenu::updateHp() {
 void InGameMenu::update(Room &room) {
   if (!_shown)
     return;
+  if (_selectedMenu == MENU_CELL && _inTorielPhone && (keysDown() & KEY_B)) {
+    _inTorielPhone = false;
+    _optionSelected = 0;
+    pageClear();
+    drawCell();
+    return;
+  }
   if (keysDown() & KEY_TOUCH) {
     touchPosition touch;
     touchRead(&touch);
@@ -250,6 +273,7 @@ void InGameMenu::processTouchItems(touchPosition &touch) {
     if (_selectedMenu != MENU_CELL &&
         _save->flags[FlagIds::OWNS_PHONE] == 1) {
       _selectedMenu = MENU_CELL;
+      _inTorielPhone = false;
       updateSelectMenuHeart();
       _optionSelected = 0;
       pageClear();
@@ -312,6 +336,7 @@ void InGameMenu::processTouchCell(touchPosition &touch, Room& room) {
       touch.py < 35 + 19) {
     if (_selectedMenu != MENU_ITEMS) {
       _selectedMenu = MENU_ITEMS;
+      _inTorielPhone = false;
       updateSelectMenuHeart();
       _optionSelected = 0;
       _itemPage = 0;
@@ -321,6 +346,17 @@ void InGameMenu::processTouchCell(touchPosition &touch, Room& room) {
   } else if (touch.px > kItemsX && touch.py > kItemsY &&
              touch.py < kItemsY + kItemSpacingY * (_optionCount + 1)) {
     int touchedOption = (touch.py - kItemsY) / kItemSpacingY;
+    if (!_inTorielPhone) {
+      if (touchedOption == 0) {
+        _inTorielPhone = true;
+        _optionSelected = 0;
+        pageClear();
+        drawCell();
+      }
+      return;
+    }
+    if (touchedOption >= _optionCount)
+      return;
     if (touchedOption != _optionSelected) {
       _optionSelected = touchedOption;
       for (_optionCount = 0; _save->cell[_optionCount] != 0; _optionCount++)

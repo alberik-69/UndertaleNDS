@@ -13,6 +13,7 @@ public:
   void enter() final;
   bool damageAnimation() final;
   bool canBeSpared() final;
+  std::unique_ptr<BattleAttack> getBattleAttack() final;
   std::shared_ptr<Engine::Sprite> getSprite(u8 spriteId) final;
 
 protected:

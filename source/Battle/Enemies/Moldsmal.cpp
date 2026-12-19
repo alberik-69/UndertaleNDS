@@ -1,4 +1,6 @@
 #include "Battle/Enemies/Moldsmal.hpp"
+#include "Battle/Battle.hpp"
+#include "Battle/BattleAttacks/RuinsEnemyAttack.hpp"
 #include "Engine/Sprite.hpp"
 #include <memory>
 
@@ -38,6 +40,11 @@ bool Moldsmal::canBeSpared() { return _canBeSpared; }
 void Moldsmal::doAct(int actId) {
   if (static_cast<MoldsmalActs>(actId) == MoldsmalActs::IMITATE)
     _canBeSpared = true;
+}
+
+std::unique_ptr<BattleAttack> Moldsmal::getBattleAttack() {
+  return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
+      _battle, BtlAttacks::RuinsAttackKind::MOLDSMAL);
 }
 
 void Moldsmal::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

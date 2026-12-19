@@ -1,4 +1,6 @@
 #include "Battle/Enemies/Whimsun.hpp"
+#include "Battle/Battle.hpp"
+#include "Battle/BattleAttacks/RuinsEnemyAttack.hpp"
 #include "Engine/Sprite.hpp"
 #include <memory>
 
@@ -38,6 +40,11 @@ bool Whimsun::canBeSpared() { return _canBeSpared; }
 void Whimsun::doAct(int actId) {
   if (static_cast<WhimsunActs>(actId) == WhimsunActs::CONSOLE)
     _canBeSpared = true;
+}
+
+std::unique_ptr<BattleAttack> Whimsun::getBattleAttack() {
+  return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
+      _battle, BtlAttacks::RuinsAttackKind::WHIMSUN);
 }
 
 void Whimsun::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

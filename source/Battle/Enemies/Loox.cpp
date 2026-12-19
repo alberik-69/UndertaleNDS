@@ -1,4 +1,6 @@
 #include "Battle/Enemies/Loox.hpp"
+#include "Battle/Battle.hpp"
+#include "Battle/BattleAttacks/RuinsEnemyAttack.hpp"
 #include "Engine/Sprite.hpp"
 #include <memory>
 
@@ -38,6 +40,11 @@ bool Loox::canBeSpared() { return _canBeSpared; }
 void Loox::doAct(int actId) {
   if (static_cast<LooxActs>(actId) == LooxActs::DONT_PICK_ON)
     _canBeSpared = true;
+}
+
+std::unique_ptr<BattleAttack> Loox::getBattleAttack() {
+  return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
+      _battle, BtlAttacks::RuinsAttackKind::LOOX);
 }
 
 void Loox::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

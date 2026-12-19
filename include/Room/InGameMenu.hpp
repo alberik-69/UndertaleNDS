@@ -70,6 +70,7 @@ private:
   u8 _itemPage = 0;
 
   bool _bgLoadedCell = false;
+  bool _inTorielPhone = false;
 };
 
 #endif // UNDERTALE_INGAME_MENU_HPP
