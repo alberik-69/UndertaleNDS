@@ -128,6 +128,12 @@ void DialogueLeftAligned::draw(bool draw_, bool clear_) {
       _y += _lineSpacing;
     }
   }
+  if (_bubbleSpr != nullptr && _y > _startingY + 42) {
+    _textManager->clear();
+    _x = _startingX;
+    _y = _startingY;
+    _textManager->setColor(8);
+  }
   _textManager->drawGlyph(*_fnt, c, _x, _y);
   _x += 1;
 }
@@ -135,6 +141,11 @@ void DialogueLeftAligned::draw(bool draw_, bool clear_) {
 void DialogueLeftAligned::onLineBreak() {
   Dialogue::onLineBreak();
   _x = _startingX;
+  if (_bubbleSpr != nullptr && _y > _startingY + 42) {
+    _textManager->clear();
+    _y = _startingY;
+    _textManager->setColor(8);
+  }
 }
 
 void DialogueLeftAligned::handleInline(std::string::iterator &pos,
@@ -144,6 +155,8 @@ void DialogueLeftAligned::handleInline(std::string::iterator &pos,
     _startingX = _x;
   } else if (cChar == '<') {
     _startingX = _originalStartingX;
+  } else if (cChar == 'w' && _bubbleSpr != nullptr) {
+    _textManager->setColor(8); // black text instead of white inside bubble
   } else
     Dialogue::handleInline(--pos, doEffect);
 }
