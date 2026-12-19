@@ -111,8 +111,6 @@ void Enemy::doDamageNumbers(s32 x, s32 y, int counter, int maxCounter) {
 
   x += (totalW << 8) / 2 - (w << 8);
   y -= (kHpBarHeigth + 2 + h + 2) << 8;
-  if (y < (4 << 8))
-    y = (4 << 8);
   if (counter < maxCounter / 3 && !_missed) {
     // Acceleration from 0 to 1 second.
     // y = y0 + v0*t + 1/2a*t^2
@@ -121,6 +119,8 @@ void Enemy::doDamageNumbers(s32 x, s32 y, int counter, int maxCounter) {
     y += (kDamageNumAccY * counter * counter * 3 * 3) /
          (2 * maxCounter * maxCounter);
   }
+  if (y < (4 << 8))
+    y = (4 << 8);
 
   for (auto &s : _damageNumbersSpr) {
     if (counter < maxCounter)
@@ -145,8 +145,8 @@ void Enemy::doRenderHealth(int x, int y, int counter, int maxCounter) {
 
   x -= kHpBarWidth / 2;
   y -= kHpBarHeigth + 2;
-  if (y < 24)
-    y = 24;
+  if (y < 6)
+    y = 6;
   if (counter == maxCounter)
     Engine::textSub.clearRect(x, y, kHpBarWidth, kHpBarHeigth);
   else

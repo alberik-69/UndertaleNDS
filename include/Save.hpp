@@ -16,7 +16,34 @@ constexpr int MAX_NAME_LEN = 10;
 
 enum ClearType { INTERNAL_RESET, PLAYER_RESET, PLAYER_TRUE_RESET };
 
-enum Items { MONSTER_CANDY = 1, CROQUET_ROLL, STICK, BANDAGE };
+enum Items {
+  MONSTER_CANDY = 1,
+  CROQUET_ROLL = 2,
+  STICK = 3,
+  BANDAGE = 4,
+  SPIDER_DONUT = 5,
+  SPIDER_CIDER = 6,
+  BUTTERSCOTCH_PIE = 7
+};
+
+inline int itemHealAmount(u8 itemId) {
+  switch (itemId) {
+  case MONSTER_CANDY:
+    return 10;
+  case CROQUET_ROLL:
+    return 15;
+  case BANDAGE:
+    return 10;
+  case SPIDER_DONUT:
+    return 12;
+  case SPIDER_CIDER:
+    return 24;
+  case BUTTERSCOTCH_PIE:
+    return 999;
+  default:
+    return 0;
+  }
+}
 
 enum FlagIds {
   PROGRESS = 0,
@@ -40,6 +67,8 @@ public:
   [[nodiscard]] bool loadData();
   [[nodiscard]] bool saveData(u16 roomId);
   bool writePermanentFlags();
+  bool addItem(u8 itemId);
+  void removeItem(int index);
 
   bool saveExists = false;
   char name[MAX_NAME_LEN + 1] = {0};

@@ -51,6 +51,7 @@ enum CutsceneCommands {
   CMD_ENEMY_COMMAND = 42,
   CMD_DARKEN_MAIN_BG3 = 43,       // TODO
   CMD_DISABLE_COLOR_EFFECTS = 44, // TODO
+  CMD_ADD_ITEM = 45,
   CMD_DEBUG = 0xff
 };
 

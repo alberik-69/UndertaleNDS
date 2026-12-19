@@ -117,6 +117,26 @@ bool SaveData::saveData(u16 roomId) {
   return true;
 }
 
+bool SaveData::addItem(u8 itemId) {
+  for (int i = 0; i < ITEM_COUNT; i++) {
+    if (items[i] == 0) {
+      items[i] = itemId;
+      items[i + 1] = 0;
+      return true;
+    }
+  }
+  return false;
+}
+
+void SaveData::removeItem(int index) {
+  if (index < 0 || index >= ITEM_COUNT)
+    return;
+  for (int i = index; i < ITEM_COUNT - 1; i++)
+    items[i] = items[i + 1];
+  items[ITEM_COUNT - 1] = 0;
+  items[ITEM_COUNT] = 0;
+}
+
 bool SaveData::writePermanentFlags() {
   if (!fCard.open("wb")) {
     Engine::log_("Error saving permanent flags!");

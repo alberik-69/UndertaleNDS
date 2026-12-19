@@ -62,6 +62,7 @@ class CutsceneCommands(enum.IntEnum):
     ENEMY_COMMAND = 42  # Done
     DARKEN_MAIN_BG3 = 43
     DISABLE_COLOR_EFFECTS = 44
+    ADD_ITEM = 45
     DEBUG = 0xff  # Done
 
 
@@ -555,5 +556,10 @@ class Cutscene:
 
     def max_health(self):
         self.write_header(CutsceneCommands.MAX_HEALTH)
+        return self.end_command()
+
+    def add_item(self, item_id: int):
+        self.write_header(CutsceneCommands.ADD_ITEM)
+        self.wtr.write_uint8(item_id)
         return self.end_command()
 

@@ -3,11 +3,13 @@
 //
 #include "Room/InGameMenu.hpp"
 #include "Cutscene/Cutscene.hpp"
+#include "Engine/Audio.hpp"
 #include "Engine/Background.hpp"
 #include "Engine/DataBank.hpp"
 #include "Engine/Font.hpp"
 #include "Engine/Sprite.hpp"
 #include "Engine/TextBGManager.hpp"
+#include "Engine/WAV.hpp"
 #include "Room/Room.hpp"
 #include "Save.hpp"
 #include <memory>
@@ -99,8 +101,15 @@ void InGameMenu::drawExp() {
 }
 
 void InGameMenu::drawItems() {
+  if (!_shown)
+    return;
   if (_save->items[0] == 0) {
     Engine::spriteSetShown(_listHeartSpr, false);
+    int x = kItemsX, y = kItemsY;
+    const char *emptyTxt = "(Empty)";
+    Engine::textSub.setColor(15);
+    for (const char *p = emptyTxt; *p != 0; p++)
+      Engine::textSub.drawGlyph(*_fnt, *p, x, y);
   } else {
     drawItemPage();
     drawItemDesc();
@@ -216,6 +225,7 @@ void InGameMenu::updateHp() {
   char buffer[16];
 
   sprintf(buffer, "%d/%d", _save->hp, _save->maxHp);
+  Engine::textSub.clearRect(kHpX, kHpY, 48, 14);
   int x = kHpX, y = kHpY;
   for (char *p = buffer; *p != 0; p++)
     Engine::textSub.drawGlyph(*_fnt, *p, x, y);
@@ -250,11 +260,28 @@ void InGameMenu::processTouchItems(touchPosition &touch) {
       int itemY = (touch.py - kItemsY) / kItemSpacingY;
       int itemIdx = itemY;
       if (itemIdx != _optionSelected &&
-          _itemPage * 2 + _optionSelected < _optionCount) {
+          _itemPage * 2 + itemIdx < _optionCount) {
         _optionSelected = itemIdx;
         clipOption();
         setItemHeartPos();
         drawItemDesc();
+      } else if (itemIdx == _optionSelected &&
+                 _itemPage * 2 + itemIdx < _optionCount) {
+        int slot = _itemPage * 2 + itemIdx;
+        u8 itemId = _save->items[slot];
+        int heal = itemHealAmount(itemId);
+        if (heal > 0) {
+          _save->hp = (_save->hp + heal > _save->maxHp) ? _save->maxHp
+                                                         : (_save->hp + heal);
+          _save->removeItem(slot);
+          auto sfx = std::make_shared<Audio2::WAV>();
+          sfx->load("snd_heal_c.wav");
+          Audio2::audioManager.play(std::move(sfx));
+          updateHp();
+          pageClear();
+          clipOption();
+          drawItems();
+        }
       }
     } else if (touch.py > kPageChangeY - 5 && touch.py < kPageChangeY + 20) {
       if (touch.px < 15) {

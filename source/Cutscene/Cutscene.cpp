@@ -495,6 +495,17 @@ bool Cutscene::runCommand(u8 cmd) {
     if (_cBattle != nullptr)
       _cBattle->showHp();
     break;
+  case CMD_ADD_ITEM: {
+    debug_cutscene("CMD_ADD_ITEM");
+    u8 itemId = 0;
+    _commandData.read(&itemId, 1);
+    if (_room->_save->addItem(itemId)) {
+      _room->_ingame_menu->pageClear();
+      _room->_ingame_menu->clipOption();
+      _room->_ingame_menu->drawItems();
+    }
+    break;
+  }
   case CMD_CMP_ENEMY_HP: {
     debug_cutscene("CMD_CMP_ENEMY_HP");
     u8 enemyIdx, comparator;
