@@ -31,6 +31,27 @@
   ],
   "colliders": [
     {
+      "only_if": {
+        "flag": 13,
+        "cmp": "==",
+        "val": 0
+      },
+      "then": {
+        "id": 9,
+        "_comment": "Toriel Home greeting",
+        "rect": [
+          80,
+          230,
+          160,
+          16
+        ],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
+      }
+    },
+    {
       "rect": [
         0,
         40,

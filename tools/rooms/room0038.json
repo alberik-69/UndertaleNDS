@@ -26,6 +26,27 @@
   "sprites": [],
   "colliders": [
     {
+      "only_if": {
+        "flag": 18,
+        "cmp": "==",
+        "val": 0
+      },
+      "then": {
+        "id": 9,
+        "_comment": "Flowey post-Toriel judgment",
+        "rect": [
+          80,
+          280,
+          160,
+          16
+        ],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
+      }
+    },
+    {
       "rect": [
         0,
         100,

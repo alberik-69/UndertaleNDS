@@ -26,6 +26,27 @@
   "sprites": [],
   "colliders": [
     {
+      "only_if": {
+        "flag": 16,
+        "cmp": "==",
+        "val": 0
+      },
+      "then": {
+        "id": 9,
+        "_comment": "Toriel basement warning 2",
+        "rect": [
+          200,
+          90,
+          16,
+          100
+        ],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
+      }
+    },
+    {
       "rect": [
         0,
         20,

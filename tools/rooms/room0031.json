@@ -18,6 +18,27 @@
   "sprites": [],
   "colliders": [
     {
+      "only_if": {
+        "flag": 14,
+        "cmp": "==",
+        "val": 0
+      },
+      "then": {
+        "id": 9,
+        "_comment": "Bed sleep and pie pickup",
+        "rect": [
+          120,
+          100,
+          60,
+          24
+        ],
+        "type": {
+          "type": "cutscene",
+          "cutscene_id": 0
+        }
+      }
+    },
+    {
       "rect": [
         60,
         218,
