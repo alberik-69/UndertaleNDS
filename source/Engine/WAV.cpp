@@ -266,6 +266,8 @@ void WAV::renew_file_buffer(u8 bufferId, bool isFirst) {
   u32 maxReadSize = _dataEnd - pos;
   if (maxReadSize >= kAudioBuffer)
     maxReadSize = kAudioBuffer;
+  if (_format == SoundFormat_ADPCM && _blockAlign > 0)
+    maxReadSize = (maxReadSize / _blockAlign) * _blockAlign;
   fread(_fileBuffer[bufferId], maxReadSize, 1, _stream);
 
   // Calculate _fileBufferSampleEnd

@@ -77,12 +77,11 @@ void WAV::progress_ima_adpcm_mono(u16 samples) {
   for (int i = 0; i < samples; i++) {
     bool highBits, readHeader;
     u32 samplePos;
-    samplePos = ima_adpcm_get_sample_position(_sourceBufferPos + i, 0, highBits,
-                                              readHeader);
+    samplePos = ima_adpcm_get_sample_position(_fileBufferSamplePos + i, 0,
+                                              highBits, readHeader);
     if (readHeader) {
       u16 new_sample;
       u8 index;
-      samplePos %= kAudioBuffer * 2;
       new_sample = fileBuffer[samplePos];
       new_sample += fileBuffer[samplePos + 1] << 8;
       index = fileBuffer[samplePos + 2];
@@ -91,7 +90,7 @@ void WAV::progress_ima_adpcm_mono(u16 samples) {
       continue;
     }
 
-    u8 byte = fileBuffer[samplePos % (kAudioBuffer * 2)];
+    u8 byte = fileBuffer[samplePos];
     u8 nibble = byte;
     if (highBits)
       nibble >>= 4;
@@ -122,12 +121,11 @@ void WAV::progress_ima_adpcm_stereo(u16 samples) {
     u8 channelIdx = i % 2;
     bool highBits, readHeader;
     u32 samplePos;
-    samplePos = ima_adpcm_get_sample_position(_sourceBufferPos + i / 2,
+    samplePos = ima_adpcm_get_sample_position(_fileBufferSamplePos + i / 2,
                                               channelIdx, highBits, readHeader);
     if (readHeader) {
       u16 new_sample;
       u8 index;
-      samplePos %= kAudioBuffer * 2;
       new_sample = fileBuffer[samplePos];
       new_sample += fileBuffer[samplePos + 1] << 8;
       index = fileBuffer[samplePos + 2];
@@ -142,7 +140,7 @@ void WAV::progress_ima_adpcm_stereo(u16 samples) {
       continue;
     }
 
-    u8 byte = fileBuffer[samplePos % (kAudioBuffer * 2)];
+    u8 byte = fileBuffer[samplePos];
     u8 nibble = byte;
     if (highBits)
       nibble >>= 4;
