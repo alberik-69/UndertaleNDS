@@ -141,6 +141,9 @@ void Battle::hide() {
 }
 
 void Battle::startBattleAttacks() {
+  if (!_shown)
+    show();
+  Engine::spriteSetShown(_playerSpr, true);
   for (u32 i = 0; i < _enemies.size(); i++) {
     Enemy *enemy = _enemies[i].get();
     if (!enemy->getSpared() && enemy->_hp > 0) {

@@ -99,8 +99,10 @@ void BattleAction::enter(BattleActionState state) {
     drawMercy(true);
     break;
   case FIGHTING:
+    Engine::textMain.clear();
     _fightBoard.loadPath("fight_board");
     _fightBoard.loadBgTextMain();
+    _battle->showHp();
     Engine::spriteLoadTexture(_attackSpr, "battle/spr_targetchoice");
     Engine::spriteSetShown(_attackSpr, true);
     _attackSpr->_wx = 0;
