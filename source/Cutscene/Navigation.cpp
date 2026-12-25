@@ -82,6 +82,8 @@ void Navigation::set_pos_in_frames(const TargetInfo &targetInfo, s32 x, s32 y,
                                    u16 frames) {
   NavigationTask navTask;
   navTask.target = getTarget(targetInfo);
+  if (navTask.target == nullptr)
+    return;
   navTask.startingX = navTask.target->_wx;
   navTask.startingY = navTask.target->_wy;
   navTask.destX = x;
@@ -95,6 +97,8 @@ void Navigation::move_in_frames(const TargetInfo &targetInfo, s32 dx, s32 dy,
                                 u16 frames) {
   NavigationTask navTask;
   navTask.target = getTarget(targetInfo);
+  if (navTask.target == nullptr)
+    return;
   navTask.startingX = navTask.target->_wx;
   navTask.startingY = navTask.target->_wy;
   navTask.destX = navTask.target->_wx + dx;
@@ -108,6 +112,8 @@ void Navigation::scale_in_frames(const TargetInfo &targetInfo, s32 x, s32 y,
                                  u16 frames) {
   NavigationTask navTask;
   navTask.target = getTarget(targetInfo);
+  if (navTask.target == nullptr)
+    return;
   navTask.startingX = navTask.target->_w_scale_x;
   navTask.startingY = navTask.target->_w_scale_y;
   navTask.destX = x;

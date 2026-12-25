@@ -12,6 +12,9 @@ SPIKE_IDS = [3, 4]
 
 def cutscene(c: Cutscene):
     c.player_control(False)
+    c.cmp_flag(FlagOffsets.PROGRESS, "==", 3)
+    already_flipped = c.jump_if_not()
+
     c.set_animation(Target(TargetType.SPRITE, PRESSED_LEVER_ID), "down")
     c.set_action(Target(TargetType.SPRITE, PRESSED_LEVER_ID), "none")
     c.set_collider_enabled(30, False)
@@ -34,3 +37,11 @@ def cutscene(c: Cutscene):
     c.unload_sprite(SpriteIDs.TORIEL_ROOM)
 
     c.set_flag(FlagOffsets.PROGRESS, 4)
+    jump_end = c.jump()
+
+    c.bind(already_flipped)
+    c.dialogue_centered(11, "", 0, 0, "", "", Target(TargetType.NULL), "", "",
+                        type_sound="SND_TXT1.wav")
+    c.wait(WaitTypes.DIALOGUE)
+
+    c.bind(jump_end)

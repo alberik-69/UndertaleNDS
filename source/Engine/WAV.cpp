@@ -5,20 +5,87 @@
 #include "Engine/Audio.hpp"
 #include "Engine/Engine.hpp"
 #include <cstdio>
+#include <cstring>
 #include <memory>
+#include <vector>
 
 constexpr bool enableAdpcm = true;
+constexpr u32 kMaxCachedWavBytes = 32 * 1024;
+constexpr u32 kMaxWavCacheTotalBytes = 256 * 1024;
+constexpr size_t kMaxWavCacheEntries = 12;
 
 namespace Audio2 {
+namespace {
+struct CachedWav {
+  std::string name;
+  std::shared_ptr<const std::vector<u8>> bytes;
+  u32 dataStart = 0;
+  u32 dataEnd = 0;
+  u32 sampleRate = 0;
+  u16 blockAlign = 0;
+  SoundFormat format = SoundFormat_8Bit;
+  u8 bitsPerSample = 8;
+  bool stereo = false;
+};
+
+std::vector<CachedWav> sShortWavCache;
+u32 sWavCacheTotalBytes = 0;
+
+const CachedWav *findCachedWav(const std::string &name) {
+  for (const auto &entry : sShortWavCache) {
+    if (entry.name == name)
+      return &entry;
+  }
+  return nullptr;
+}
+
+void storeCachedWav(CachedWav entry) {
+  const u32 sz = static_cast<u32>(entry.bytes->size());
+  if (sz == 0 || sz > kMaxCachedWavBytes)
+    return;
+  while ((sShortWavCache.size() >= kMaxWavCacheEntries ||
+          sWavCacheTotalBytes + sz > kMaxWavCacheTotalBytes) &&
+         !sShortWavCache.empty()) {
+    sWavCacheTotalBytes -= static_cast<u32>(sShortWavCache.front().bytes->size());
+    sShortWavCache.erase(sShortWavCache.begin());
+  }
+  sWavCacheTotalBytes += sz;
+  sShortWavCache.push_back(std::move(entry));
+}
+} // namespace
+
 void WAV::load(const std::string &name) {
   if (name.empty()) // Loading an empty WAV is the same as freeing it
     return;
   free_();
 
   _loops = 0;
+  _filename = name;
+
+  if (const CachedWav *cached = findCachedWav(name)) {
+    _sampleRate = cached->sampleRate;
+    _blockAlign = cached->blockAlign;
+    _bitsPerSample = cached->bitsPerSample;
+    _format = cached->format;
+    _stereo = cached->stereo;
+    _dataStart = cached->dataStart;
+    _dataEnd = cached->dataEnd;
+    _memData = cached->bytes;
+    _memPos = _dataStart;
+    _stream = nullptr;
+
+    allocateBuffers();
+    _rotateBuffer = true;
+    for (u8 id = 0; id < 3; id++) {
+      _fileBufferGood[id] = false;
+      renew_file_buffer(id, true);
+    }
+    _loaded = true;
+    return;
+  }
+
   std::string realPath = "nitro:/z_audio/" + name;
   FILE *f = fopen(realPath.c_str(), "rb");
-  _filename = name;
   if (f == nullptr)
     Engine::throw_("Error opening WAV #r" + name);
 
@@ -116,6 +183,44 @@ void WAV::load(const std::string &name) {
   _dataEnd = ftell(f) + chunkSize;
   _dataStart = ftell(f);
 
+  const u32 totalFileBytes = fileSize + 8;
+  if (totalFileBytes <= kMaxCachedWavBytes && _dataEnd <= totalFileBytes) {
+    auto bytes = std::make_shared<std::vector<u8>>(totalFileBytes);
+    fseek(f, 0, SEEK_SET);
+    size_t nRead = fread(bytes->data(), 1, totalFileBytes, f);
+    fclose(f);
+    f = nullptr;
+    if (nRead == totalFileBytes) {
+      CachedWav entry;
+      entry.name = name;
+      entry.bytes = bytes;
+      entry.dataStart = _dataStart;
+      entry.dataEnd = _dataEnd;
+      entry.sampleRate = _sampleRate;
+      entry.blockAlign = _blockAlign;
+      entry.format = _format;
+      entry.bitsPerSample = _bitsPerSample;
+      entry.stereo = _stereo;
+      storeCachedWav(std::move(entry));
+
+      _memData = std::move(bytes);
+      _memPos = _dataStart;
+      _stream = nullptr;
+      allocateBuffers();
+      _rotateBuffer = true;
+      for (u8 id = 0; id < 3; id++) {
+        _fileBufferGood[id] = false;
+        renew_file_buffer(id, true);
+      }
+      _loaded = true;
+      return;
+    }
+    f = fopen(realPath.c_str(), "rb");
+    if (f == nullptr)
+      Engine::throw_("Error opening WAV #r" + name);
+    fseek(f, _dataStart, SEEK_SET);
+  }
+
   allocateBuffers();
 
   _stream = f;
@@ -131,7 +236,10 @@ void WAV::load(const std::string &name) {
 
 void WAV::resetPlaying() {
   if (_rotateBuffer) {
-    fseek(_stream, _dataStart, SEEK_SET);
+    if (_memData != nullptr)
+      _memPos = _dataStart;
+    else if (_stream != nullptr)
+      fseek(_stream, _dataStart, SEEK_SET);
 
     for (u8 id = 0; id < 3; id++) {
       _fileBufferGood[id] = false;
@@ -155,6 +263,8 @@ void WAV::free_() {
     fclose(_stream);
     _stream = nullptr;
   }
+  _memData.reset();
+  _memPos = 0;
   _filename = "";
 }
 
@@ -262,13 +372,20 @@ void WAV::renew_file_buffer(u8 bufferId, bool isFirst) {
   if (!_rotateBuffer)
     return;
 
-  u32 pos = ftell(_stream);
+  u32 pos = (_memData != nullptr) ? _memPos : static_cast<u32>(ftell(_stream));
   u32 maxReadSize = _dataEnd - pos;
   if (maxReadSize >= kAudioBuffer)
     maxReadSize = kAudioBuffer;
   if (_format == SoundFormat_ADPCM && _blockAlign > 0)
     maxReadSize = (maxReadSize / _blockAlign) * _blockAlign;
-  fread(_fileBuffer[bufferId], maxReadSize, 1, _stream);
+  if (_memData != nullptr) {
+    if (maxReadSize > 0) {
+      std::memcpy(_fileBuffer[bufferId], _memData->data() + _memPos, maxReadSize);
+      _memPos += maxReadSize;
+    }
+  } else {
+    fread(_fileBuffer[bufferId], maxReadSize, 1, _stream);
+  }
 
   // Calculate _fileBufferSampleEnd
   if (!_stereo) {
@@ -314,8 +431,11 @@ void WAV::renew_file_buffer(u8 bufferId, bool isFirst) {
 
     if (isFirst) {
       _rotateBuffer = false;
-    } else
+    } else if (_memData != nullptr) {
+      _memPos = _dataStart;
+    } else {
       fseek(_stream, _dataStart, SEEK_SET);
+    }
   } else
     _isFileEnd[bufferId] = false;
 }

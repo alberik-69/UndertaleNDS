@@ -6,6 +6,7 @@
 #define UNDERTALE_WAV_HPP
 
 #include "Engine/Audio.hpp"
+#include <vector>
 
 namespace Audio2 {
 class ADPCM_Decoder {
@@ -70,6 +71,8 @@ private:
 
   FILE *_stream = nullptr; // TODO: Turn to unique_ptr with delete handler, then
                            // free() not needed
+  std::shared_ptr<const std::vector<u8>> _memData;
+  u32 _memPos = 0;
 
   u32 _dataEnd = 0;
   u32 _dataStart = 0;

@@ -10,6 +10,9 @@ PRESSED_LEVER_ID = 1
 
 
 def cutscene(c: Cutscene):
+    c.cmp_flag(FlagOffsets.PROGRESS, "==", 3)
+    already_flipped = c.jump_if_not()
+
     c.set_animation(Target(TargetType.SPRITE, PRESSED_LEVER_ID), "down")
     c.set_action(Target(TargetType.SPRITE, PRESSED_LEVER_ID), "none")
     c.set_collider_enabled(20, False)
@@ -21,3 +24,12 @@ def cutscene(c: Cutscene):
     c.set_action(Target(TargetType.SPRITE, SpriteIDs.TORIEL_ROOM), "cutscene",
                  cutscene_id=11)
     c.set_flag(FlagOffsets.ROOM_FLAGS, 0)
+    jump_end = c.jump()
+
+    c.bind(already_flipped)
+    c.player_control(False)
+    c.dialogue_centered(10, "", 0, 0, "", "", Target(TargetType.NULL), "", "",
+                        type_sound="SND_TXT1.wav")
+    c.wait(WaitTypes.DIALOGUE)
+
+    c.bind(jump_end)
