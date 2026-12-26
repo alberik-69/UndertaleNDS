@@ -102,7 +102,22 @@ bool SaveMenu::update() {
   else if (keysDown() & KEY_LEFT)
     _selectedOption = 0;
 
-  if (keysDown() & KEY_A) {
+  bool confirm = (keysDown() & KEY_A) != 0;
+  if (keysDown() & KEY_TOUCH) {
+    touchPosition touch;
+    touchRead(&touch);
+    if (touch.py >= kHrtSaveY - 12 && touch.py <= kHrtSaveY + 24) {
+      if (touch.px >= 16 && touch.px < 128) {
+        _selectedOption = 0;
+        confirm = true;
+      } else if (touch.px >= 128 && touch.px < 240) {
+        _selectedOption = 1;
+        confirm = true;
+      }
+    }
+  }
+
+  if (confirm) {
     if (_selectedOption == 1)
       return true;
 

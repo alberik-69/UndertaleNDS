@@ -42,9 +42,28 @@ bool BattleAction::updateChoosingAct() {
   else if (keysDown() & KEY_LEFT)
     _cAct -= 1;
   drawAct(false);
+  bool confirm = (keysDown() & KEY_A) != 0;
+  if (keysDown() & KEY_TOUCH) {
+    touchPosition touch;
+    touchRead(&touch);
+    constexpr int optionX = 50, optionY = 110, optionSpacingX = 90,
+                  optionSpacingY = 20;
+    int actCount = (*_enemies)[_cTarget]->getActOptionCount();
+    for (int i = 0; i < actCount; i++) {
+      int ox = optionX + optionSpacingX * (i % 2) - 18;
+      int oy = optionY + optionSpacingY * (i / 2) - 2;
+      if (touch.px >= ox && touch.px < ox + optionSpacingX &&
+          touch.py >= oy && touch.py < oy + optionSpacingY) {
+        _cAct = i;
+        drawAct(false);
+        confirm = true;
+        break;
+      }
+    }
+  }
   if (keysDown() & KEY_B)
     enter(CHOOSING_TARGET);
-  if (keysDown() & KEY_A) {
+  if (confirm) {
     if (_cTarget < (*_enemies).size() && _cAct >= 0)
       (*_enemies)[_cTarget]->doAct(_cAct);
     return true;

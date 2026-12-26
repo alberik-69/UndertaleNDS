@@ -155,7 +155,23 @@ void Dialogue::updateChoosingOption() {
     _currentOption -= 2;
     if (_currentOption < 0)
       _currentOption = 0;
-  } else if (keysDown() & KEY_A) {
+  }
+  bool confirm = (keysDown() & KEY_A) != 0;
+  if (keysDown() & KEY_TOUCH) {
+    touchPosition touch;
+    touchRead(&touch);
+    for (int i = 0; i < _optionCount; i++) {
+      int ox = _optionPositions[i][0];
+      int oy = _optionPositions[i][1];
+      if (touch.px >= ox - 8 && touch.px < ox + 88 && touch.py >= oy - 4 &&
+          touch.py < oy + 20) {
+        _currentOption = i;
+        confirm = true;
+        break;
+      }
+    }
+  }
+  if (confirm) {
     _paused = false;
     _choosingOption = false;
     _optionCount = 0;

@@ -29,9 +29,27 @@ bool BattleAction::updateChoosingMercy() {
   else if (keysDown() & KEY_UP)
     _mercyFlee = false;
   drawMercy(false);
+  bool confirm = (keysDown() & KEY_A) != 0;
+  if (keysDown() & KEY_TOUCH) {
+    touchPosition touch;
+    touchRead(&touch);
+    const int optionX = 100, optionY = 110, optionSpacingY = 20;
+    if (touch.px >= optionX - 24 && touch.px < 220) {
+      if (touch.py >= optionY - 2 && touch.py < optionY + optionSpacingY - 2) {
+        _mercyFlee = false;
+        drawMercy(false);
+        confirm = true;
+      } else if (touch.py >= optionY + optionSpacingY - 2 &&
+                 touch.py < optionY + optionSpacingY * 2) {
+        _mercyFlee = true;
+        drawMercy(false);
+        confirm = true;
+      }
+    }
+  }
   if (keysDown() & KEY_B) {
     enter(CHOOSING_ACTION);
-  } else if (keysDown() & KEY_A) {
+  } else if (confirm) {
     if (_mercyFlee)
       return true;
     else

@@ -45,6 +45,25 @@ bool BattleAction::updateChoosingTarget() {
   else if (keysDown() & KEY_LEFT)
     _cTarget -= 4;
   drawTarget();
+  bool confirm = (keysDown() & KEY_A) != 0;
+  if (keysDown() & KEY_TOUCH) {
+    touchPosition touch;
+    touchRead(&touch);
+    int enemyPageCount = (*_enemies).size() - (_cTarget / 4) * 4;
+    const int enemyNameX = 100, enemySpacing = 20;
+    int enemyNameY = 120 - (enemySpacing * (enemyPageCount + 1) / 2);
+    if (touch.px >= enemyNameX - 24 && touch.px < 236) {
+      for (int i = 0; i < enemyPageCount && i < 4; i++) {
+        int ry = enemyNameY + i * enemySpacing;
+        if (touch.py >= ry - 2 && touch.py < ry + enemySpacing - 2) {
+          _cTarget = (_cTarget / 4) * 4 + i;
+          drawTarget();
+          confirm = true;
+          break;
+        }
+      }
+    }
+  }
   if (keysDown() & KEY_B) {
     switch (_cAction) {
     case ACTION_MERCY:
@@ -55,7 +74,7 @@ bool BattleAction::updateChoosingTarget() {
       enter(CHOOSING_ACTION);
       break;
     }
-  } else if (keysDown() & KEY_A) {
+  } else if (confirm) {
     switch (_cAction) {
     case ACTION_MERCY:
       return true;
