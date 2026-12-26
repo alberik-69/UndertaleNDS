@@ -6,6 +6,18 @@
 #include "Engine/Sprite.hpp"
 #include <memory>
 
+namespace {
+void drawOverworldBorder(Engine::TextBGManager *txt, int startingY) {
+  if (txt != &Engine::textSub)
+    return;
+  int bx = 10;
+  int by = (startingY >= 80) ? 86 : 36;
+  int bw = 236;
+  int bh = (startingY >= 80) ? 96 : 120;
+  txt->drawHollowRect(bx, by, bw, bh, 2, 15);
+}
+} // namespace
+
 DialogueCentered::DialogueCentered(
     SaveData *save, u16 cutsceneId, u16 roomId, u16 textId,
     std::shared_ptr<Engine::Sprite> target, const std::string &targetIdle,
@@ -34,6 +46,7 @@ DialogueCentered::DialogueCentered(
   _speakerTalk = _speakerSpr->nameToAnimId(speakerTalk);
 
   _lineStart = _text.begin();
+  drawOverworldBorder(_textManager, _startingY);
 }
 
 DialogueCentered::DialogueCentered(
@@ -63,6 +76,7 @@ DialogueCentered::DialogueCentered(
   _speakerTalk = _speakerSpr->nameToAnimId(speakerTalk);
 
   _lineStart = _text.begin();
+  drawOverworldBorder(_textManager, _startingY);
 }
 
 void DialogueCentered::setTalk() {
@@ -150,6 +164,7 @@ int DialogueCentered::sizeInline(std::string::iterator &posToProgress) {
 void DialogueCentered::onClear() {
   Dialogue::onClear();
   _y = _startingY;
+  drawOverworldBorder(_textManager, _startingY);
 }
 
 u16 DialogueCentered::getLineWidth(std::string::iterator pos) {
