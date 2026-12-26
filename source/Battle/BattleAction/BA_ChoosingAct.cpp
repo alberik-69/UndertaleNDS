@@ -44,7 +44,10 @@ bool BattleAction::updateChoosingAct() {
   drawAct(false);
   if (keysDown() & KEY_B)
     enter(CHOOSING_TARGET);
-  if (keysDown() & KEY_A)
+  if (keysDown() & KEY_A) {
+    if (_cTarget < (*_enemies).size() && _cAct >= 0)
+      (*_enemies)[_cTarget]->doAct(_cAct);
     return true;
+  }
   return false;
 }

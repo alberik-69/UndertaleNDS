@@ -44,7 +44,7 @@ void Loox::doAct(int actId) {
 
 std::unique_ptr<BattleAttack> Loox::getBattleAttack() {
   return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
-      _battle, BtlAttacks::RuinsAttackKind::LOOX);
+      _battle, BtlAttacks::RuinsAttackKind::LOOX, _attackTurn++);
 }
 
 void Loox::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

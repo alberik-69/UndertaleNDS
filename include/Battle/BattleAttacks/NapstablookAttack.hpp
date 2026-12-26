@@ -17,10 +17,11 @@ struct TearBullet {
 
 class NapstablookAttack : public BattleAttack {
 public:
-  explicit NapstablookAttack(Battle *battle);
+  explicit NapstablookAttack(Battle *battle, int variant = 0);
   bool update() override;
 
 private:
+  int _variant = 0;
   int _timer = 0;
   static constexpr int kMaxTimer = 140;
   int _invulnFrames = 0;

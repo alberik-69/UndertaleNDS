@@ -44,7 +44,7 @@ void Vegetoid::doAct(int actId) {
 
 std::unique_ptr<BattleAttack> Vegetoid::getBattleAttack() {
   return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
-      _battle, BtlAttacks::RuinsAttackKind::VEGETOID);
+      _battle, BtlAttacks::RuinsAttackKind::VEGETOID, _attackTurn++);
 }
 
 void Vegetoid::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

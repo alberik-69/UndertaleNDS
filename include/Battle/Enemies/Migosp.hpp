@@ -24,6 +24,7 @@ protected:
 private:
   static constexpr int kX = 102, kY = 44;
   std::shared_ptr<Engine::Sprite> _spr;
+  int _attackTurn = 0;
 };
 
 #endif

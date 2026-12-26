@@ -26,6 +26,7 @@ private:
   static constexpr int kX = 102, kY = 42;
   std::shared_ptr<Engine::Sprite> _spr;
   bool _canBeSpared = false;
+  int _attackTurn = 0;
 };
 
 #endif

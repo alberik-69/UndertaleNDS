@@ -250,14 +250,111 @@ void InGameMenu::updateHp() {
 void InGameMenu::update(Room &room) {
   if (!_shown)
     return;
-  if (_selectedMenu == MENU_CELL && _inTorielPhone && (keysDown() & KEY_B)) {
+  u32 down = keysDown();
+  if (_selectedMenu == MENU_CELL && _inTorielPhone && (down & KEY_B)) {
     _inTorielPhone = false;
     _optionSelected = 0;
     pageClear();
     drawCell();
     return;
   }
-  if (keysDown() & KEY_TOUCH) {
+  if (_selectedMenu == MENU_ITEMS) {
+    if ((down & (KEY_R)) && _save->flags[FlagIds::OWNS_PHONE] == 1) {
+      _selectedMenu = MENU_CELL;
+      _inTorielPhone = false;
+      updateSelectMenuHeart();
+      _optionSelected = 0;
+      pageClear();
+      drawCell();
+      return;
+    }
+    if (_save->items[0] != 0) {
+      if (down & KEY_DOWN) {
+        if (_optionSelected == 0 && _itemPage * 2 + 1 < _optionCount) {
+          _optionSelected = 1;
+          setItemHeartPos();
+          drawItemDesc();
+        }
+      } else if (down & KEY_UP) {
+        if (_optionSelected > 0) {
+          _optionSelected = 0;
+          setItemHeartPos();
+          drawItemDesc();
+        }
+      } else if (down & KEY_RIGHT) {
+        if (_itemPage < _pageCount - 1) {
+          _itemPage++;
+          pageClear();
+          clipOption();
+          drawItemPage();
+          setItemHeartPos();
+          drawItemDesc();
+        }
+      } else if (down & KEY_LEFT) {
+        if (_itemPage > 0) {
+          _itemPage--;
+          pageClear();
+          clipOption();
+          drawItemPage();
+          setItemHeartPos();
+          drawItemDesc();
+        }
+      } else if (down & KEY_A) {
+        int slot = _itemPage * 2 + _optionSelected;
+        if (slot < _optionCount) {
+          u8 itemId = _save->items[slot];
+          int heal = itemHealAmount(itemId);
+          if (heal > 0) {
+            _save->hp = (_save->hp + heal > _save->maxHp) ? _save->maxHp
+                                                           : (_save->hp + heal);
+            _save->removeItem(slot);
+            auto sfx = std::make_shared<Audio2::WAV>();
+            sfx->load("snd_heal_c.wav");
+            Audio2::audioManager.play(std::move(sfx));
+            updateHp();
+            pageClear();
+            clipOption();
+            drawItems();
+          }
+        }
+        return;
+      }
+    }
+  } else if (_selectedMenu == MENU_CELL) {
+    if (down & KEY_L) {
+      _selectedMenu = MENU_ITEMS;
+      _inTorielPhone = false;
+      updateSelectMenuHeart();
+      _optionSelected = 0;
+      _itemPage = 0;
+      pageClear();
+      drawItems();
+      return;
+    }
+    if (down & KEY_DOWN) {
+      if (_inTorielPhone && _optionSelected + 1 < _optionCount) {
+        _optionSelected++;
+        setItemHeartPos();
+      }
+    } else if (down & KEY_UP) {
+      if (_inTorielPhone && _optionSelected > 0) {
+        _optionSelected--;
+        setItemHeartPos();
+      }
+    } else if (down & KEY_A) {
+      if (!_inTorielPhone) {
+        _inTorielPhone = true;
+        _optionSelected = 0;
+        pageClear();
+        drawCell();
+      } else if (room._cutscene == nullptr && _optionSelected < _optionCount) {
+        room._cutscene = std::make_unique<Cutscene>(
+            _save->cell[_optionSelected], 1000, &room);
+      }
+      return;
+    }
+  }
+  if (down & KEY_TOUCH) {
     touchPosition touch;
     touchRead(&touch);
     if (_selectedMenu == MENU_ITEMS)

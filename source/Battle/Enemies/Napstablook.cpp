@@ -61,7 +61,8 @@ void Napstablook::enemyCommand(u8 command) {
 }
 
 std::unique_ptr<BattleAttack> Napstablook::getBattleAttack() {
-  return std::make_unique<BtlAttacks::NapstablookAttack>(_battle);
+  return std::make_unique<BtlAttacks::NapstablookAttack>(_battle,
+                                                         _attackTurn++);
 }
 
 void Napstablook::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

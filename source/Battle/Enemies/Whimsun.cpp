@@ -44,7 +44,7 @@ void Whimsun::doAct(int actId) {
 
 std::unique_ptr<BattleAttack> Whimsun::getBattleAttack() {
   return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
-      _battle, BtlAttacks::RuinsAttackKind::WHIMSUN);
+      _battle, BtlAttacks::RuinsAttackKind::WHIMSUN, _attackTurn++);
 }
 
 void Whimsun::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

@@ -39,7 +39,7 @@ bool Migosp::canBeSpared() { return true; } // Spareable immediately when alone
 
 std::unique_ptr<BattleAttack> Migosp::getBattleAttack() {
   return std::make_unique<BtlAttacks::RuinsEnemyAttack>(
-      _battle, BtlAttacks::RuinsAttackKind::MIGOSP);
+      _battle, BtlAttacks::RuinsAttackKind::MIGOSP, _attackTurn++);
 }
 
 void Migosp::shakeSprites(s32 dx) { _spr->_wx = (kX << 8) + dx; }

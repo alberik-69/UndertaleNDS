@@ -27,11 +27,12 @@ struct RuinsBullet {
 
 class RuinsEnemyAttack : public BattleAttack {
 public:
-  RuinsEnemyAttack(Battle *battle, RuinsAttackKind kind);
+  RuinsEnemyAttack(Battle *battle, RuinsAttackKind kind, int variant = 0);
   bool update() override;
 
 private:
   RuinsAttackKind _kind;
+  int _variant = 0;
   int _timer = 0;
   static constexpr int kMaxTimer = 130;
   int _invulnFrames = 0;

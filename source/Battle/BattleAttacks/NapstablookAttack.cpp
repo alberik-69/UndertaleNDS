@@ -9,7 +9,8 @@
 
 namespace BtlAttacks {
 
-NapstablookAttack::NapstablookAttack(Battle *battle) : BattleAttack(battle) {
+NapstablookAttack::NapstablookAttack(Battle *battle, int variant)
+    : BattleAttack(battle), _variant(variant & 1) {
   Engine::spriteSetShown(_battle->_playerSpr, true);
 }
 
@@ -17,16 +18,28 @@ void NapstablookAttack::spawnTear() {
   int bx = _battle->_boardX;
   int bw = _battle->_boardW;
   int by = _battle->_boardY;
-  int ox = (bw > 24) ? (std::rand() % (bw - 24)) + 12 : bw / 2;
 
   TearBullet t;
   t.spr = std::make_shared<Engine::Sprite>(Engine::Allocated3D);
   Engine::spriteLoadTexture(t.spr, "battle/spr_teardrop");
-  t.spr->_wx = (bx + ox) << 8;
-  t.spr->_wy = (by - 4) << 8;
   t.spr->_layer = 2;
-  t.vx = ((std::rand() % 3) - 1) << 6;
-  t.vy = (1 << 8) + (1 << 6);
+
+  if (_variant == 0) {
+    // A: Gentle teardrop rain falling straight down
+    int ox = (bw > 24) ? (std::rand() % (bw - 24)) + 12 : bw / 2;
+    t.spr->_wx = (bx + ox) << 8;
+    t.spr->_wy = (by - 4) << 8;
+    t.vx = ((std::rand() % 3) - 1) << 6;
+    t.vy = (1 << 8) + (1 << 6);
+  } else {
+    // B: Sweeping diagonal tear arcs from alternating top corners
+    bool fromLeft = ((_timer / 16) % 2) == 0;
+    t.spr->_wx = (fromLeft ? bx + 6 : bx + bw - 14) << 8;
+    t.spr->_wy = (by + 2) << 8;
+    t.vx = fromLeft ? ((1 << 8) + (1 << 5)) : -((1 << 8) + (1 << 5));
+    t.vy = (1 << 8) + (1 << 4);
+  }
+
   Engine::spriteSetShown(t.spr, true);
   _tears.push_back(std::move(t));
 }

@@ -1,6 +1,14 @@
 import typing
 if typing.TYPE_CHECKING:
-    from tools.CutsceneTypes import Cutscene, WaitTypes, Target, TargetType, SpriteIDs
+    from tools.CutsceneTypes import (
+        Cutscene,
+        WaitTypes,
+        Target,
+        TargetType,
+        SpriteIDs,
+        FlagOffsets,
+        BtlActionOff,
+    )
 else:
     from CutsceneTypes import *
 
@@ -26,11 +34,52 @@ def cutscene(c: Cutscene):
     c.cmp_enemy_hp(0, "<=", 0)
     won_jump = c.jump_if()
 
+    c.cmp_flag(FlagOffsets.BATTLE_ACTION, "==", BtlActionOff.FLEE)
+    flee_jump = c.jump_if()
+
+    c.cmp_flag(FlagOffsets.BATTLE_ACTION, "==", BtlActionOff.SPARE)
+    spare_jump = c.jump_if()
+
+    c.cmp_flag(FlagOffsets.BATTLE_ACTION, "==", BtlActionOff.ACT + 0)
+    act0_jump = c.jump_if()
+    c.cmp_flag(FlagOffsets.BATTLE_ACTION, "==", BtlActionOff.ACT + 1)
+    act1_jump = c.jump_if()
+    c.cmp_flag(FlagOffsets.BATTLE_ACTION, "==", BtlActionOff.ACT + 2)
+    act2_jump = c.jump_if()
+    c.cmp_flag(FlagOffsets.BATTLE_ACTION, "==", BtlActionOff.ACT + 3)
+    act3_jump = c.jump_if()
+
+    attack_phase = c.jump()
+
+    c.bind(act0_jump)
+    c.dialogue_flavor(20, type_sound="SND_TXT1.wav")
+    c.wait(WaitTypes.DIALOGUE)
+    act0_done = c.jump()
+    c.bind(act1_jump)
+    c.dialogue_flavor(21, type_sound="SND_TXT1.wav")
+    c.wait(WaitTypes.DIALOGUE)
+    act1_done = c.jump()
+    c.bind(act2_jump)
+    c.dialogue_flavor(22, type_sound="SND_TXT1.wav")
+    c.wait(WaitTypes.DIALOGUE)
+    act2_done = c.jump()
+    c.bind(act3_jump)
+    c.dialogue_flavor(23, type_sound="SND_TXT1.wav")
+    c.wait(WaitTypes.DIALOGUE)
+    act3_done = c.jump()
+
+    c.bind(attack_phase)
+    c.bind(act0_done)
+    c.bind(act1_done)
+    c.bind(act2_done)
+    c.bind(act3_done)
     c.start_battle_attacks()
     c.wait(WaitTypes.BATTLE_ATTACK)
     c.jump(loop_pos)
 
     c.bind(won_jump)
+    c.bind(flee_jump)
+    c.bind(spare_jump)
     c.stop_bgm()
     c.exit_battle(won=True)
     c.wait(WaitTypes.EXIT)

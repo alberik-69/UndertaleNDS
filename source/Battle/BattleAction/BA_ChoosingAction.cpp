@@ -15,7 +15,26 @@ bool BattleAction::updateChoosingAction() {
   if (prevAction != _cAction)
     setBtn();
 
-  if (keysDown() & KEY_A) {
+  bool confirm = (keysDown() & KEY_A) != 0;
+  if (keysDown() & KEY_TOUCH) {
+    touchPosition touch;
+    touchRead(&touch);
+    for (int i = 0; i < 4; i++) {
+      int bx = _btn[i]->_wx >> 8;
+      int by = _btn[i]->_wy >> 8;
+      int bw = (_btn[i]->_texture != nullptr) ? _btn[i]->_texture->getWidth() : 110;
+      int bh = (_btn[i]->_texture != nullptr) ? _btn[i]->_texture->getHeight() : 42;
+      if (touch.px >= bx && touch.px < bx + bw && touch.py >= by &&
+          touch.py < by + bh) {
+        _cAction = i;
+        setBtn();
+        confirm = true;
+        break;
+      }
+    }
+  }
+
+  if (confirm) {
     for (int i = 0; i < 4; i++) {
       Engine::spriteSetShown(_btn[i], false);
     }

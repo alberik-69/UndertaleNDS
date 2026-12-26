@@ -30,6 +30,7 @@ private:
   std::shared_ptr<Engine::Sprite> _spr;
   int _cheerCount = 0;
   int _animTimer = 0;
+  int _attackTurn = 0;
 };
 
 #endif
