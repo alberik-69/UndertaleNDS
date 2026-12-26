@@ -36,19 +36,31 @@ bool Background::loadPath(std::string path) {
 
 void Background::loadCBGF(FILE *f) {
   free_();
-  char header[4];
+  char header[4] = {0, 0, 0, 0};
   u32 fileSize;
   u32 version;
   u8 fileFormat;
-  fread(header, 4, 1, f);
+  const char expectedChar[4] = {'C', 'B', 'G', 'F'};
+  size_t nRead = 0;
+  for (int attempt = 0; attempt < 3; attempt++) {
+    fseek(f, 0, SEEK_SET);
+    nRead = fread(header, 1, 4, f);
+    if (nRead == 4 && memcmp(header, expectedChar, 4) == 0)
+      break;
+  }
   u32 pos = ftell(f);
   fseek(f, 0, SEEK_END);
   u32 size = ftell(f);
   fseek(f, pos, SEEK_SET);
 
-  const char expectedChar[4] = {'C', 'B', 'G', 'F'};
-  if (memcmp(header, expectedChar, 4) != 0) {
-    std::string buffer = "Error loading bg #r" + _path + "#x: Invalid header.";
+  if (nRead != 4 || memcmp(header, expectedChar, 4) != 0) {
+    char hexBuf[32];
+    snprintf(hexBuf, sizeof(hexBuf), " (n=%u %02X%02X%02X%02X sz=%lu)",
+             static_cast<unsigned>(nRead), static_cast<u8>(header[0]),
+             static_cast<u8>(header[1]), static_cast<u8>(header[2]),
+             static_cast<u8>(header[3]), static_cast<unsigned long>(size));
+    std::string buffer =
+        "Error loading bg #r" + _path + "#x: Invalid header." + hexBuf;
     throw_(buffer);
   }
 

@@ -186,6 +186,11 @@ void tick() {
   REG_MASTER_BRIGHT_SUB = masterBrightSub;
   
   scanKeys();
+  static u32 sBootFrames = 0;
+  if (sBootFrames < 60) {
+    sBootFrames++;
+    return;
+  }
   u32 lidDown = keysDown() & KEY_LID;
   u32 lidUp = keysUp() & KEY_LID;
   if (lidDown)
