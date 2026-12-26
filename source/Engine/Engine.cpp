@@ -112,6 +112,16 @@ static int sShakeAmp = 0;
 static int sShakeFrames = 0;
 static int sShakeMaxFrames = 1;
 
+static void playLidSfx(const char *wavName) {
+  if (Audio2::cBGMusic == nullptr)
+    return;
+  auto sfx = std::make_shared<Audio2::WAV>();
+  sfx->load(wavName);
+  sfx->setLoops(0);
+  if (sfx->getLoaded())
+    Audio2::audioManager.play(std::move(sfx));
+}
+
 void triggerScreenShake(int amp, int frames) {
   if (frames <= 0 || amp <= 0)
     return;
@@ -176,6 +186,12 @@ void tick() {
   REG_MASTER_BRIGHT_SUB = masterBrightSub;
   
   scanKeys();
+  u32 lidDown = keysDown() & KEY_LID;
+  u32 lidUp = keysUp() & KEY_LID;
+  if (lidDown)
+    playLidSfx("snd_select.wav");
+  else if (lidUp)
+    playLidSfx("snd_save.wav");
 }
 
 [[noreturn]] void throw_(std::string message) {
